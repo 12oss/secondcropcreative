@@ -1,0 +1,46 @@
+---
+layout: null
+permalink: /blog/search.json
+---
+[
+{% for post in site.posts %}
+  {% assign search_image = post.image | default: '/assets/css/images/fb-share-icon.png' %}
+  {% assign post_type = post.type | default: 'post' | downcase %}
+  {% assign image_prefix = search_image | slice: 0, 8 %}
+  {% assign protocol_prefix = search_image | slice: 0, 2 %}
+  {% unless search_image contains '://' or protocol_prefix == '//' %}
+    {% if image_prefix == '/assets/' %}
+      {% assign search_image = search_image | relative_url %}
+    {% else %}
+      {% assign search_image = search_image | replace_first: '/blog/images/', '/blog/' | prepend: site.cdn_url %}
+    {% endif %}
+  {% endunless %}
+  {% assign search_description = post.description | default: '' | strip_html | normalize_whitespace | strip %}
+  {% if search_description == '' %}
+    {% case post_type %}
+      {% when 'sports' %}{% capture search_description %}Sports photography coverage of {{ post.title }} by Second Crop Creative.{% endcapture %}
+      {% when 'music' %}{% capture search_description %}Music and concert photography featuring {{ post.title }} by Second Crop Creative.{% endcapture %}
+      {% when 'portraits', 'portrait' %}{% capture search_description %}Portrait photography by Second Crop Creative featuring {{ post.title }}.{% endcapture %}
+      {% else %}{% capture search_description %}{{ post.title }} by Second Crop Creative.{% endcapture %}
+    {% endcase %}
+  {% endif %}
+  {% assign search_content = '' %}
+  {% if post_type == 'blog' %}
+    {% assign search_content = post.content | strip_html | normalize_whitespace %}
+  {% endif %}
+  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "image": {{ search_image | jsonify }},
+    "date": {{ post.date | date: '%b %-d, %Y' | jsonify }},
+    "timestamp": {{ post.date | date: '%s' | plus: 0 | jsonify }},
+    "year": {{ post.date | date: '%Y' | jsonify }},
+    "type": {{ post_type | jsonify }},
+    "categories": {{ post.categories | join: ', ' | jsonify }},
+    "description": {{ search_description | strip | jsonify }},
+    "tags": {{ post.tags | join: ', ' | jsonify }},
+    "content": {{ search_content | jsonify }},
+    "captions": {{ post.gallery-images | map: 'caption' | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]

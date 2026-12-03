@@ -11,7 +11,7 @@ tags:
 - Same Name
 - deep fakes
 excerpt: We live in a crazy world, and as a way for me to create a healthy daily schedule during this Covid-19 quarantine I gave myself a M-F project of photoshopping celebrities that share a name during my lunch breaks.
-image: /blog/images/same-name-bnr.jpg
+image: https://cdn.secondcropcreative.com/blog/same-name-bnr.jpg
 ---
 <style type="text/css">
 .same-name-img {
@@ -113,19 +113,19 @@ image: /blog/images/same-name-bnr.jpg
 						<div itemscope itemtype="http://schema.org/VideoObject" class="row row-eq-height">
 							<div class="col-xs-12 col-sm-7">
 								<div class="embed-responsive embed-responsive-16by9">
-									<meta itemprop="thumbnailURL" content="{{ site.baseurl }}/blog/images/{{ same-names.thumbnail }}" />
+									<meta itemprop="thumbnailURL" content="https://cdn.secondcropcreative.com/blog/{{ same-names.thumbnail }}" />
 									<meta itemprop="uploadDate" content="{ same-names.date }}" />
 									<meta itemprop="embedURL" content="http://youtube.com/embed/{{ same-names.video }}?rel=0&hd=1" />
 									<meta itemprop="name" content="{{ same-names.name }} Funny Human Hybrid Photoshop" />
 									<meta itemprop="description" content="{{ same-names.description }}" />
 									<div class="youtube" id="{{ same-names.video }}">
-										<img data-src="{{ site.baseurl }}/blog/images/{{ same-names.thumbnail }}" width="100%" class="thumb lazyload" />
+										<img data-src="https://cdn.secondcropcreative.com/blog/{{ same-names.thumbnail }}" width="100%" class="thumb lazyload" />
 									</div>
 								</div>
 								<p style="padding-top:10px; text-align: center;"><em>{{ same-names.name }} speed edit</em></p>
 							</div>
 							<div class="col-xs-12 col-sm-3">
-								<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="{{ site.baseurl }}/blog/images/{{ same-names.image }}" class="lazyload same-name-img" alt="{{ same-names.name }} Funny Human Hybrid Photoshop" width="100%" data-sizes="auto" />
+								<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://cdn.secondcropcreative.com/blog/{{ same-names.image }}" class="lazyload same-name-img" alt="{{ same-names.name }} Funny Human Hybrid Photoshop" width="100%" data-sizes="auto" />
 								<p style="padding-top:10px; text-align: center;"><em>{{ same-names.name }} final result</em></p>
 							</div>
 						</div>
@@ -140,7 +140,7 @@ image: /blog/images/same-name-bnr.jpg
 				<div itemscope itemtype="http://schema.org/VideoObject" class="row max-1080 row-eq-height" style="padding:15px">
 					<div class="col-xs-12 col-sm-10">
 						<div class="embed-responsive embed-responsive-16by9">
-							<meta itemprop="thumbnailURL" content="http://secondcropcreative.com{{ page.image }}" />
+							<meta itemprop="thumbnailURL" content="{{ page.image | absolute_url }}" />
 							<meta itemprop="uploadDate" content="June 12, 2020" />
 							<meta itemprop="embedURL" content="http://youtube.com/embed/{{ page.yt-url }}?rel=0&hd=1" />
 							<meta itemprop="name" content="{{ page.title }}" />

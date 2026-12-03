@@ -11,7 +11,7 @@ tags:
   - Snail
   - Snabbit
 excerpt: In this Photoshop Mashup we mash a Bunny Rabbit with a Snail!
-image: /blog/images/20190321-mashup-snabbit.jpg
+image: https://cdn.secondcropcreative.com/blog/20190321-mashup-snabbit.jpg
 yt-url: ooqMTNqjJho
 ---
 <style type="text/css">
@@ -94,7 +94,7 @@ yt-url: ooqMTNqjJho
 					<!-- Centered Next to image -->
 					<div class="col-xs-12 col-sm-10">
 						<div class="embed-responsive embed-responsive-16by9">
-							<meta itemprop="thumbnailURL" content="http://secondcropcreative.com{{ page.image }}" />
+							<meta itemprop="thumbnailURL" content="{{ page.image | absolute_url }}" />
 							<meta itemprop="uploadDate" content="March 18, 2019" />
 							<meta itemprop="embedURL" content="http://youtube.com/embed/{{ page.yt-url }}?rel=0&hd=1" />
 							<meta itemprop="name" content="{{ page.title }}" />

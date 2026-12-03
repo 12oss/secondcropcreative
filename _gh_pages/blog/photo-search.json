@@ -1,0 +1,58 @@
+---
+layout: null
+permalink: /blog/photo-search.json
+---
+[
+{% assign first_photo = true %}
+{% for post in site.posts %}
+  {% assign gallery_base = post['gallery-base'] | default: '' | strip %}
+  {% assign post_type = post.type | default: 'post' | downcase %}
+  {% for photo in post['gallery-images'] %}
+    {% assign filename = photo.filename | default: '' | strip %}
+    {% assign caption = photo.caption | default: '' | strip_html | normalize_whitespace | strip %}
+    {% if filename != '' and caption != '' %}
+      {% assign filename_first = filename | slice: 0, 1 %}
+      {% assign filename_protocol = filename | slice: 0, 2 %}
+      {% assign photo_url = '' %}
+      {% if filename contains '://' or filename_protocol == '//' or filename_first == '/' %}
+        {% assign photo_url = filename %}
+      {% elsif gallery_base != '' %}
+        {% assign base_last = gallery_base | slice: -1, 1 %}
+        {% if base_last == '/' %}
+          {% assign photo_url = gallery_base | append: filename %}
+        {% else %}
+          {% assign photo_url = gallery_base | append: '/' | append: filename %}
+        {% endif %}
+      {% endif %}
+      {% if photo_url != '' %}
+        {% assign prefix = photo_url | slice: 0, 8 %}
+        {% assign protocol = photo_url | slice: 0, 2 %}
+        {% unless photo_url contains '://' or protocol == '//' %}
+          {% if prefix == '/assets/' %}
+            {% assign photo_url = photo_url | relative_url %}
+          {% else %}
+            {% assign first_char = photo_url | slice: 0, 1 %}
+            {% unless first_char == '/' %}{% assign photo_url = photo_url | prepend: '/' %}{% endunless %}
+            {% assign photo_url = photo_url | replace_first: '/blog/images/', '/blog/' | prepend: site.cdn_url %}
+          {% endif %}
+        {% endunless %}
+        {% unless first_photo %},{% endunless %}
+        {% assign first_photo = false %}
+        {
+          "title": {{ post.title | jsonify }},
+          "url": {{ post.url | relative_url | jsonify }},
+          "image": {{ photo_url | jsonify }},
+          "filename": {{ filename | jsonify }},
+          "caption": {{ caption | jsonify }},
+          "date": {{ post.date | date: '%b %-d, %Y' | jsonify }},
+          "timestamp": {{ post.date | date: '%s' | plus: 0 | jsonify }},
+          "year": {{ post.date | date: '%Y' | jsonify }},
+          "type": {{ post_type | jsonify }},
+          "tags": {{ post.tags | join: ', ' | jsonify }},
+          "credit": {{ post.photographer | default: post.author | default: 'Second Crop Creative' | jsonify }}
+        }
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+]

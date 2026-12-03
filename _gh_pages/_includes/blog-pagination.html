@@ -1,0 +1,161 @@
+
+<style>
+.blog-pagination {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	width: 100%;
+	margin: 30px 0 10px;
+	padding: 0;
+	font-size: 16px;
+	font-weight: 900;
+}
+
+.blog-pagination a,
+.blog-pagination .selected-page {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 40px;
+	height: 44px;
+	margin: 0;
+	padding: 5px;
+	box-sizing: border-box;
+	border: 1px solid transparent;
+	line-height: 1;
+	text-decoration: none;
+	transition: background-color .2s, color .2s;
+}
+
+.blog-pagination a {
+	color: #666;
+}
+
+.blog-pagination a:hover {
+	background-color: #ddd;
+	color: #333;
+	text-decoration: none;
+}
+
+.blog-pagination .selected-page {
+	color: #fff;
+	background-color: #333;
+	border-color: #333;
+}
+
+.blog-pagination .pagination-ellipsis {
+	color: #777;
+	padding: 0 3px;
+}
+
+.blog-pagination .pagination-arrow {
+	font-size: 22px;
+}
+
+.blog-pagination a:focus-visible {
+	outline: 2px solid #333;
+	outline-offset: 2px;
+}
+
+.blog-pagination-count {
+	text-align: center;
+	font-size: 13px;
+	color: #666;
+	margin: 10px 0 30px;
+}
+
+@media (max-width: 767px) {
+	.blog-pagination {
+		gap: 2px;
+		font-size: 13px;
+	}
+
+	.blog-pagination a,
+	.blog-pagination .selected-page {
+		min-width: 24px;
+		height: 40px;
+		padding: 3px;
+	}
+
+	.blog-pagination .pagination-arrow {
+		font-size: 18px;
+	}
+
+	.blog-pagination .pagination-ellipsis {
+		padding: 0 1px;
+	}
+}
+</style>
+
+{% if paginator and paginator.total_pages > 1 %}
+
+{% assign current_page = paginator.page %}
+{% assign total_pages = paginator.total_pages %}
+{% assign start_page = current_page | minus: 2 %}
+{% assign end_page = current_page | plus: 2 %}
+{% assign previous_number = 0 %}
+
+<nav class="blog-pagination" aria-label="Blog pagination">
+
+	<!-- Previous Page -->
+	{% if paginator.previous_page %}
+	<a class="pagination-arrow" href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}" aria-label="Previous page">
+		<i class="fa fa-angle-left" aria-hidden="true"></i>
+	</a>
+	{% endif %}
+
+	<!-- Page Numbers -->
+	{% for p in (1..total_pages) %}
+
+		{% assign show_page = false %}
+
+		{% if p == 1 or p == total_pages %}
+			{% assign show_page = true %}
+		{% elsif p >= start_page and p <= end_page %}
+			{% assign show_page = true %}
+		{% endif %}
+
+		{% if show_page %}
+
+			{% assign page_gap = p | minus: previous_number %}
+
+			{% if page_gap > 1 %}
+			<span class="pagination-ellipsis" aria-hidden="true">&hellip;</span>
+			{% endif %}
+
+			{% if p == current_page %}
+
+			<span class="selected-page" aria-current="page">{{ p }}</span>
+
+			{% elsif p == 1 %}
+
+			<a href="{{ site.baseurl }}/blog/" aria-label="Page {{ p }}">{{ p }}</a>
+
+			{% else %}
+
+			<a href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', p }}" aria-label="Page {{ p }}">{{ p }}</a>
+
+			{% endif %}
+
+			{% assign previous_number = p %}
+
+		{% endif %}
+
+	{% endfor %}
+
+	<!-- Next Page -->
+	{% if paginator.next_page %}
+	<a class="pagination-arrow" href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}" aria-label="Next page">
+		<i class="fa fa-angle-right" aria-hidden="true"></i>
+	</a>
+	{% endif %}
+
+</nav>
+
+<p class="blog-pagination-count">
+	Page {{ current_page }} of {{ total_pages }}
+</p>
+
+{% endif %}

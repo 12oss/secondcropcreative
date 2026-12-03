@@ -1,0 +1,202 @@
+---
+layout: default
+title: Search Second Crop Creative
+description: Search the Second Crop Creative archive of sports, music, portraits, photography tutorials and creative projects.
+image: /assets/css/images/fb-share-icon.png
+permalink: /search/
+---
+<style>
+	.scc-results { max-width:850px; margin:0 auto; padding:0 0 40px; }
+.scc-filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; }
+.scc-filter { background:transparent; color:#444; border:1px solid #aaa; padding:9px 13px; font:inherit; cursor:pointer; }
+.scc-filter[aria-pressed="true"] { background:#333; color:#fff; border-color:#333; }
+.scc-controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:20px; }
+.scc-controls label { display:flex; align-items:center; gap:7px; margin:0; font-size:14px; color:#444; }
+.scc-controls select {
+  appearance:none;
+  -webkit-appearance:none;
+  color:#222;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 14px 14px;
+  border:1px solid #aaa;
+  border-radius:0;
+  padding:8px 36px 8px 12px;
+  min-height:44px;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.scc-results-status { font-size:15px; color:#555; padding:0 0 16px; border-bottom:1px solid #ccc; margin-bottom:25px; }
+.scc-result { display:flex; align-items:flex-start; gap:25px; padding:0 0 25px; margin:0 0 25px; border-bottom:1px solid #ccc; }
+.scc-result-image { width:220px; flex-shrink:0; }
+.scc-result-image img { width:100%; aspect-ratio:3/2; object-fit:cover; display:block; background:#ddd; }
+.scc-result-body { flex:1; min-width:0; overflow-wrap:anywhere; }
+.scc-result h2 { font-size:24px; line-height:1.25; margin:5px 0 10px; text-transform:none; }
+.scc-result h2 a { color:inherit; text-decoration:none; }
+.scc-result h2 a:hover { text-decoration:underline; }
+.scc-result p { font-size:15px; line-height:1.5; margin-bottom:12px; }
+.scc-result-date,.scc-result-tags { font-size:12px; color:#555; line-height:1.5; }
+.scc-result-more { display:inline-block; font-size:14px; font-weight:700; margin-top:12px; }
+.scc-load { display:block; margin:25px auto 10px; background:#333; color:#fff; border:0; padding:12px 24px; cursor:pointer; font-weight:700; }
+.scc-results [hidden] { display:none !important; }
+.scc-results :focus-visible { outline:2px solid #333; outline-offset:3px; }
+@media(max-width:767px) {
+  .scc-results { padding-bottom:24px; }
+  .scc-filters { gap:5px; margin-bottom:14px; }
+  .scc-filter { padding:7px 9px; font-size:12px; min-height:36px; }
+  .scc-controls { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:10px; margin-bottom:16px; }
+  .scc-controls label { display:flex; flex-direction:column; align-items:stretch; gap:4px; min-width:0; font-size:12px; }
+  .scc-controls select { width:100%; font-size:14px; padding-left:9px; padding-right:30px; background-position:right 9px center; }
+  .scc-results-status { font-size:13px; padding-bottom:12px; margin-bottom:14px; }
+  .scc-result { gap:12px; padding:0 0 14px; margin:0 0 14px; }
+  .scc-result-image { width:36%; max-width:145px; }
+  .scc-result-image img { aspect-ratio:4/3; }
+  .scc-result-date { font-size:11px; line-height:1.3; }
+  .scc-result h2 { font-size:17px; line-height:1.25; margin:4px 0 5px; }
+  .scc-result-body p, .scc-result-tags { display:none; }
+  .scc-result-more { font-size:13px; margin-top:2px; }
+}
+@media(max-width:360px) {
+  .scc-result h2 { font-size:15px; }
+  .scc-result { gap:10px; }
+  .scc-controls select { font-size:12px; }
+}
+/* Individual photo search */
+.scc-modes { display:flex; gap:6px; margin:0 0 18px; }
+.scc-mode { flex:1; min-height:44px; border:1px solid #aaa; background:transparent; color:#444; font:inherit; padding:9px; cursor:pointer; }
+.scc-mode[aria-pressed="true"] { background:#333; color:#fff; border-color:#333; }
+.scc-photo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 14px; align-items:start; }
+.scc-photo-grid .scc-results-empty { grid-column:1/-1; }
+.scc-photo-card { min-width:0; border-bottom:1px solid #ccc; padding-bottom:12px; }
+.scc-photo-open { display:block; width:100%; background:#ddd; }
+.scc-photo-open img { display:block; width:100%; aspect-ratio:3/2; object-fit:cover; }
+.scc-photo-caption { font-size:13px; line-height:1.4; margin:7px 0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+.scc-photo-card .scc-result-date { margin-top:7px; }
+.scc-photo-gallery { font-size:12px; font-weight:700; display:inline-block; }
+.scc-photo-card mark,.scc-photo-dialog mark { background:#f2d438; color:#191919; padding:0; }
+/* Search viewer: classic dark gallery treatment, independent of gallery plugin. */
+.scc-photo-open { border:0; padding:0; cursor:pointer; }
+.scc-photo-dialog { border:0; padding:16px; max-width:min(96vw,1100px); max-height:94vh; width:100%; color:#fff; background:#151515; overflow:auto; box-sizing:border-box; }
+.scc-photo-dialog::backdrop { background:rgba(0,0,0,.92); }
+.scc-photo-dialog img { display:block; max-width:100%; max-height:60vh; object-fit:contain; margin:auto; border:3px solid #fff; border-radius:3px; box-sizing:border-box; }
+.scc-photo-dialog p { font-size:14px; line-height:1.5; margin:10px 0; overflow-wrap:anywhere; }
+.scc-photo-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.scc-photo-dialog button { background:#292929; color:#fff; border:1px solid #777; min-height:40px; min-width:40px; padding:6px 12px; cursor:pointer; }
+.scc-photo-dialog button:disabled { opacity:.4; cursor:default; }
+.scc-photo-dialog :focus-visible { outline:2px solid #f2d438; outline-offset:2px; }
+.scc-photo-dialog a { color:#fff !important; text-decoration:underline; }
+.scc-photo-credit,.scc-photo-rights { color:#ccc; font-size:12px !important; }
+.scc-photo-exif { border-top:1px solid #555; margin-top:14px; padding-top:12px; }
+.scc-photo-exif summary { cursor:pointer; color:#fff; font-weight:700; padding:8px 0; }
+.scc-exif-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:10px 0; }
+.scc-exif-cell { padding:9px 6px; background:#262626; text-align:center; overflow-wrap:anywhere; }
+.scc-exif-cell strong { display:block; font-size:17px; color:#fff; }
+.scc-exif-cell span { color:#ccc; font-size:11px; }
+.scc-exif-details { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:5px 12px; font-size:13px; }
+.scc-exif-details dt { color:#ccc; font-weight:400; }
+.scc-exif-details dd { margin:0; overflow-wrap:anywhere; }
+.scc-photo-dialog [hidden] { display:none !important; }
+@media(max-width:480px) { .scc-exif-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .scc-photo-dialog img { max-height:48vh; } }
+@media(max-width:767px) {
+ .scc-photo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 10px; }
+ .scc-mode { font-size:13px; padding:8px 4px; }
+ .scc-photo-caption { font-size:12px; -webkit-line-clamp:3; }
+ .scc-photo-dialog { padding:10px; }
+}
+/* Fancybox search viewer only; standard galleries retain their existing styles. */
+.scc-search-fancybox .fancybox-title-inside-wrap { padding-top:10px; text-align:left; }
+.scc-search-fancybox .scc-fb-panel { max-height:34vh; overflow:auto; padding:2px 4px; color:#333; font:normal 13px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif; overflow-wrap:anywhere; }
+.scc-search-fancybox .scc-fb-panel p { margin:5px 0; font-size:13px; }
+.scc-search-fancybox .scc-fb-counter { text-align:center; font-size:11px; color:#666; }
+.scc-search-fancybox .scc-photo-credit,.scc-search-fancybox .scc-photo-rights { color:#555; }
+.scc-search-fancybox .scc-photo-exif { border-color:#ccc; margin-top:8px; padding-top:6px; }
+.scc-search-fancybox .scc-exif-cell { background:#e9e9e9; }
+.scc-search-fancybox .scc-exif-cell strong,.scc-search-fancybox .scc-photo-exif summary { color:#222; }
+.scc-search-fancybox .scc-exif-cell span,.scc-search-fancybox .scc-exif-details dt { color:#555; }
+.scc-search-fancybox mark { background:#f2d438; color:#191919; }
+.scc-search-fancybox .scc-photo-parent { display:inline-block; margin:6px 0; color:#333; text-decoration:underline; font-weight:bold; }
+.scc-search-fancybox [hidden] { display:none !important; }
+.scc-search-fancybox .fancybox-nav span { visibility:visible; }
+.scc-search-fancybox :focus-visible { outline:2px solid #666; outline-offset:2px; }
+@media(max-width:480px) { .scc-search-fancybox .scc-fb-panel { max-height:32vh; } .scc-search-fancybox .scc-exif-cell strong { font-size:14px; } }
+/* Search 3.3: compact exposure strip, no extra height for EXIF. */
+.scc-photo-stage { position:relative; width:fit-content; max-width:100%; margin:0 auto; }
+.scc-photo-dialog .scc-photo-stage img { max-height:52vh; max-height:52dvh; }
+.scc-search-fancybox .fancybox-inner { position:relative; }
+.scc-photo-stage .scc-exif-grid,
+.scc-search-fancybox .fancybox-inner .scc-exif-grid { position:absolute; bottom:0; left:0; right:0; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 12px; margin:0; padding:6px 8px; background:rgba(0,0,0,.78); color:#fff; pointer-events:none; box-sizing:border-box; }
+.scc-photo-stage .scc-exif-cell,
+.scc-search-fancybox .fancybox-inner .scc-exif-cell { display:flex; align-items:baseline; gap:4px; padding:0; background:transparent; white-space:nowrap; }
+.scc-photo-stage .scc-exif-cell strong,
+.scc-search-fancybox .fancybox-inner .scc-exif-cell strong { display:inline; color:#fff; font-size:12px; line-height:1.4; }
+.scc-photo-stage .scc-exif-cell span,
+.scc-search-fancybox .fancybox-inner .scc-exif-cell span { color:#ddd; font-size:10px; }
+.scc-search-fancybox .scc-fb-panel { max-height:23vh; max-height:23dvh; overflow:auto; padding:0 4px; }
+.scc-search-fancybox .fancybox-title-inside-wrap { padding-top:6px; }
+.scc-search-fancybox .scc-fb-panel p { margin:3px 0; font-size:12px; line-height:1.35; }
+.scc-search-fancybox .scc-photo-exif,.scc-photo-dialog .scc-photo-exif { border:0; margin:2px 0; padding:0; }
+.scc-search-fancybox .scc-photo-exif summary,.scc-photo-dialog .scc-photo-exif summary { padding:3px 0; font-size:12px; }
+.scc-search-fancybox .scc-photo-parent { margin:3px 0; font-size:12px; }
+.scc-search-fancybox .scc-exif-status:empty,.scc-photo-dialog .scc-exif-status:empty { display:none; }
+.scc-search-fancybox .scc-photo-rights,.scc-photo-dialog .scc-photo-rights { font-size:11px; }
+.scc-photo-dialog p { margin:5px 0; font-size:12px; line-height:1.4; }
+@media(max-width:480px) { .scc-photo-stage .scc-exif-grid,.scc-search-fancybox .fancybox-inner .scc-exif-grid { gap:2px 8px; padding:4px; } .scc-photo-stage .scc-exif-cell span,.scc-search-fancybox .fancybox-inner .scc-exif-cell span { display:none; } }
+</style>
+<div class="creative-content max-850">
+	<div class="clearfix" style="padding:15px;"></div>
+	<div class="row">
+		<div class="col-xs-12 txt-center">
+			<h1 class="jumbo-font" style="margin-bottom:0;">Search Second Crop Creative</h1>
+			<h2 style="margin:0 0 35px;"><small>Explore sports, music, portraits and creative projects.</small></h2>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-xs-12">
+			{% include blog-search.html %}
+			<div class="scc-results" data-blog-search-results data-index="{{ '/blog/search.json' | relative_url }}" data-exif-library="{{ '/assets/js/exifr.full.umd.js' | relative_url }}" data-photo-index="{{ '/blog/photo-search.json' | relative_url }}" data-fallback="{{ '/assets/css/images/fb-share-icon.png' | relative_url }}">
+				<div class="scc-modes" role="group" aria-label="Search mode">
+					<button type="button" class="scc-mode" data-mode="posts" aria-pressed="true">Posts &amp; Galleries</button>
+					<button type="button" class="scc-mode" data-mode="photos" aria-pressed="false">Individual Photos</button>
+				</div>
+				<div class="scc-filters" role="group" aria-label="Content type" hidden></div>
+				<div class="scc-controls" hidden>
+					<label>Sort <select class="scc-sort">
+							<option value="relevant">Most relevant</option>
+							<option value="newest">Newest first</option>
+							<option value="oldest">Oldest first</option>
+						</select></label>
+					<label>Year <select class="scc-year">
+							<option value="all">All years</option>
+						</select></label>
+				</div>
+				<div class="scc-results-status" role="status" aria-live="polite">Loading search...</div>
+				<div class="scc-results-list"></div>
+				<button class="scc-load" type="button" hidden>Load More Results</button>
+				<dialog class="scc-photo-dialog" aria-label="Photograph preview">
+					<div class="scc-photo-toolbar">
+						<button type="button" class="scc-photo-prev" aria-label="Previous matching photograph">&#10094;</button>
+						<span class="scc-photo-count" aria-live="polite"></span>
+						<button type="button" class="scc-photo-next" aria-label="Next matching photograph">&#10095;</button>
+						<button type="button" class="scc-photo-close" aria-label="Close photograph preview">&#10005;</button>
+					</div>
+					<div class="scc-photo-stage"><img class="scc-photo-full" alt="">
+						<div class="scc-exif-grid" hidden></div>
+					</div>
+					<p class="scc-photo-full-caption"></p>
+					<p class="scc-photo-credit"></p>
+					<div class="scc-photo-exif" hidden>
+						<details>
+							<summary>Camera details</summary>
+							<dl class="scc-exif-details"></dl>
+						</details>
+					</div>
+					<p class="scc-exif-status" role="status" aria-live="polite"></p>
+					<p><a class="scc-photo-parent">View Full Gallery &rarr;</a></p>
+					<p class="scc-photo-rights">Presented for portfolio and editorial viewing. All rights reserved. Usage and distribution restrictions may apply.</p>
+				</dialog>
+				<noscript>
+					<p>JavaScript is required to search. <a href="{{ '/blog/' | relative_url }}">Browse the blog</a>.</p>
+				</noscript>
+			</div>
+			<div class="txt-center" style="margin:20px 0 40px;"><a class="btn btn-default action-link" href="{{ '/blog/' | relative_url }}">Back to the Blog</a></div>
+		</div>
+	</div>
+</div>

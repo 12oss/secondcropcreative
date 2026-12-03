@@ -1,0 +1,248 @@
+
+<style>
+.scc-search {
+	position: relative;
+	max-width: 850px;
+	margin: 0 auto 35px;
+	width: 100%;
+	text-align: left;
+	z-index: 100;
+}
+
+.scc-search-form {
+	display: flex;
+	align-items: center;
+	background: #fff;
+	border: 1px solid #ccc;
+	min-height: 54px;
+}
+
+.scc-search-form:focus-within {
+	border-color: #333;
+	box-shadow: 0 0 0 1px #333;
+}
+
+.scc-search-icon {
+	color: #666;
+	padding: 0 15px;
+	font-size: 18px;
+}
+
+.scc-search-input {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: #222;
+	font-family: inherit;
+	font-size: 16px;
+	padding: 15px 5px;
+}
+
+.scc-search-submit {
+	align-self: stretch;
+	border: 0;
+	background: #333;
+	color: #fff;
+	padding: 0 20px;
+	font-family: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.scc-search-submit:hover {
+	background: #111;
+}
+
+.scc-search-dropdown {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	background: #fff;
+	border: 1px solid #ccc;
+	border-top: 0;
+	box-shadow: 0 10px 25px rgba(0,0,0,.15);
+	max-height: 480px;
+	overflow-y: auto;
+	z-index: 999;
+}
+
+.scc-search-dropdown[hidden] {
+	display: none !important;
+}
+
+.scc-search-item {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	padding: 12px;
+	border-bottom: 1px solid #eee;
+	text-decoration: none !important;
+	color: #333 !important;
+}
+
+.scc-search-item:hover,
+.scc-search-item.is-active {
+	background: #eee;
+}
+
+.scc-search-thumb {
+	width: 90px;
+	height: 65px;
+	object-fit: cover;
+	flex-shrink: 0;
+	background: #ddd;
+}
+
+.scc-search-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.scc-search-title {
+	display: block;
+	font-size: 15px;
+	line-height: 1.35;
+	font-weight: 700;
+	color: #222;
+}
+
+.scc-search-meta {
+	display: block;
+	font-size: 12px;
+	color: #666;
+	margin-top: 5px;
+}
+
+.scc-search-all {
+	display: block;
+	padding: 15px;
+	background: #333;
+	color: #fff !important;
+	text-align: center;
+	font-weight: 700;
+	text-decoration: none !important;
+}
+
+.scc-search-all:hover,
+.scc-search-all.is-active {
+	background: #111;
+}
+
+.scc-search-message {
+	padding: 20px;
+	text-align: center;
+	color: #666;
+	font-size: 14px;
+}
+
+.scc-search-topics {
+	margin-top: 12px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.scc-search-topics span {
+	font-size: 12px;
+	color: #666;
+}
+
+.scc-search-topics a {
+	font-size: 12px;
+	border: 1px solid #ccc;
+	padding: 5px 10px;
+	color: #555;
+	text-decoration: none;
+}
+
+.scc-search-topics a:hover {
+	background: #333;
+	color: #fff;
+}
+
+.scc-search a:focus-visible,
+.scc-search button:focus-visible {
+	outline: 2px solid #333;
+	outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+	.scc-search {
+		margin-bottom: 25px;
+	}
+
+	.scc-search-thumb {
+		width: 70px;
+		height: 55px;
+	}
+
+	.scc-search-item {
+		gap: 10px;
+	}
+
+	.scc-search-title {
+		font-size: 14px;
+	}
+
+	.scc-search-submit {
+		padding: 0 12px;
+	}
+
+	.scc-search-icon {
+		padding: 0 10px;
+	}
+}
+</style>
+
+<div class="scc-search" data-blog-search
+	data-index="{{ '/blog/search.json' | relative_url }}"
+	data-results="{{ '/search/' | relative_url }}">
+
+	<form class="scc-search-form"
+		action="{{ '/search/' | relative_url }}"
+		method="get"
+		role="search">
+
+		<i class="fa fa-search scc-search-icon" aria-hidden="true"></i>
+
+		<input
+			type="search"
+			name="q"
+			class="scc-search-input"
+			placeholder="Search the blog..."
+			aria-label="Search blog posts"
+			aria-expanded="false"
+			aria-controls="scc-search-suggestions"
+			autocomplete="off"
+			required>
+
+		<button type="submit" class="scc-search-submit">
+			Search
+		</button>
+
+	</form>
+
+	<div
+		id="scc-search-suggestions"
+		class="scc-search-dropdown"
+		aria-label="Search suggestions"
+		hidden>
+	</div>
+
+	<div class="scc-search-topics">
+		<span>Popular topics:</span>
+		<a href="{{ '/search/' | relative_url }}?q=sports">Sports</a>
+		<a href="{{ '/search/' | relative_url }}?q=basketball">Basketball</a>
+		<a href="{{ '/search/' | relative_url }}?q=portraits">Portraits</a>
+		<a href="{{ '/search/' | relative_url }}?q=photoshop">Photoshop</a>
+		<a href="{{ '/search/' | relative_url }}?q=DNA">DNA</a>
+	</div>
+
+</div>
+
+<script defer src="{{ '/assets/js/fuse.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/blog-search.js' | relative_url }}"></script>

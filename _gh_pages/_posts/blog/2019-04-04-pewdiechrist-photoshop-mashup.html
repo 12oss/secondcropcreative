@@ -11,7 +11,7 @@ tags:
   - TSeries
   - PewDieChrist
 excerpt: Pewdiepie is a Swedish YouTuber, comedian, and gamer–commentator, best known for his YouTube video content, which has mainly consisted of Let's Play commentaries, vlogs, and comedic formatted shows.
-image: /blog/images/20190404-mashup-pewdiechrist.jpg
+image: https://cdn.secondcropcreative.com/blog/20190404-mashup-pewdiechrist.jpg
 yt-url: 4_1YgOQR9dw
 ---
 <style type="text/css">
@@ -93,7 +93,7 @@ yt-url: 4_1YgOQR9dw
 					<!-- Centered Next to image -->
 					<div class="col-xs-12 col-sm-10">
 						<div class="embed-responsive embed-responsive-16by9">
-							<meta itemprop="thumbnailURL" content="http://secondcropcreative.com{{ page.image }}" />
+							<meta itemprop="thumbnailURL" content="{{ page.image | absolute_url }}" />
 							<meta itemprop="uploadDate" content="March 18, 2019" />
 							<meta itemprop="embedURL" content="http://youtube.com/embed/{{ page.yt-url }}?rel=0&hd=1" />
 							<meta itemprop="name" content="{{ page.title }}" />

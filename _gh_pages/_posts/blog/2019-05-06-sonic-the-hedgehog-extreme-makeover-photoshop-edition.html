@@ -10,7 +10,7 @@ tags:
   - Extreme Makeover
   - Sonic Movie Fail
 excerpt: I spent 20 minutes of my lunch break fixing the Sonic The Hedgehog Poster, and I'd like to think I did a decent job on it. Thoughts? Is the original better, what could we change to make this spectacular?
-image: /blog/images/20190506-makeover-sonic.jpg
+image: https://cdn.secondcropcreative.com/blog/20190506-makeover-sonic.jpg
 yt-url: eN0aepBTSUo
 ---
 <style type="text/css">
@@ -93,7 +93,7 @@ yt-url: eN0aepBTSUo
 					<!-- Centered Next to image -->
 					<div class="col-xs-12 col-sm-10">
 						<div class="embed-responsive embed-responsive-16by9">
-							<meta itemprop="thumbnailURL" content="http://secondcropcreative.com{{ page.image }}" />
+							<meta itemprop="thumbnailURL" content="{{ page.image | absolute_url }}" />
 							<meta itemprop="uploadDate" content="March 18, 2019" />
 							<meta itemprop="embedURL" content="http://youtube.com/embed/{{ page.yt-url }}?rel=0&hd=1" />
 							<meta itemprop="name" content="{{ page.title }}" />

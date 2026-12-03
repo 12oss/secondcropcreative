@@ -1,0 +1,342 @@
+---
+title: "The Genius Behind Michael Jordan’s Iconic Blue Dunk Photograph"
+description: "Discover how Walter Iooss Jr. used color, shadows, perspective and a bucket of paint to create Michael Jordan’s iconic 1987 Blue Dunk photograph."
+layout: blog-posts
+type: blog
+date: 2026-12-03 09:26:00
+tags:
+- DNA of a Sports Photo
+- Michael Jordan
+- Walter Iooss Jr.
+- Sports Photography
+- Composition
+- Color Theory
+- Visual Storytelling
+excerpt: "What if one of the most iconic sports photographs ever made had been red instead of blue? A graphic designer and sports photographer examines the art behind Walter Iooss Jr.’s Blue Dunk."
+image: /blog/20261203-dna-ep001b.jpg
+yt-url: e3yHHJfRUl8
+video_upload_date: "2026-12-02T19:00:00-06:00"
+author: "Ross Harried"
+series: "DNA OF A SPORTS PHOTO"
+episode: 1
+show_photo_comparison: true
+---
+{% assign blog_cdn = 'https://cdn.secondcropcreative.com' %}
+{% assign hero_image = page.image | prepend: blog_cdn %}
+{% assign dna_assets = '/blog/dna/ep001/' | prepend: blog_cdn %}
+<style type="text/css">
+@media (min-width: 768px) {
+	#blog-hero {
+		background-color: rgba(5, 5, 5, .5);
+	}
+
+	#blog-hero:before {
+		content: ' ';
+		display: block;
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		z-index: -1;
+		opacity: 0.8;
+		background-image: url('{{ hero_image }}');
+		background-repeat: no-repeat;
+		background-position: 50% 50%;
+		background-size: cover;
+	}
+}
+
+@media (max-width: 767px) {
+	#blog-hero {
+		background-image: url('{{ hero_image }}');
+		background-position: center;
+		background-size: cover;
+	}
+}
+
+/* Article-specific additions; existing site controls typography and grid. */
+.dna-post h2 {
+	margin: 40px 0 15px;
+	line-height: 1.25;
+}
+
+.dna-post p {
+	margin-bottom: 18px;
+}
+
+.dna-post .dna-kicker {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+}
+
+.dna-post figure {
+	margin: 25px 0;
+}
+
+.dna-post figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.dna-post figcaption {
+	font-size: 14px;
+	line-height: 1.5;
+	margin-top: 10px;
+}
+
+.dna-post .dna-panel {
+	background: #191919;
+	color: #f5f5f5;
+	padding: 25px;
+	margin: 35px 0;
+}
+
+.dna-post .dna-panel h2 {
+	color: #f5f5f5;
+	margin-top: 0;
+}
+
+.dna-post .dna-accent {
+	color: #f2d438;
+}
+
+.dna-post .dna-quote {
+	border-left: 5px solid #f2d438;
+	padding: 10px 20px;
+	margin: 30px 0;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.35;
+}
+
+.dna-post .dna-link,
+.dna-post .dna-toc a {
+	text-decoration: underline;
+}
+
+.dna-post .dna-swatch {
+	height: 135px;
+	position: relative;
+}
+
+.dna-post .dna-swatch span {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 38px;
+	height: 70px;
+	border-radius: 8px;
+	transform: translate(-50%, -50%) rotate(18deg);
+}
+
+.dna-post .dna-toc {
+	border: 1px solid #888;
+	padding: 20px;
+	margin: 30px 0;
+}
+
+.dna-post .dna-toc li {
+	margin-bottom: 6px;
+}
+
+.dna-post .dna-divider {
+	border-top: 1px solid #888;
+	margin-top: 35px;
+	padding-top: 20px;
+}
+
+.dna-post a:focus-visible,
+.dna-video-band a:focus-visible {
+	outline: 3px solid #c09b00;
+	outline-offset: 4px;
+}
+
+.dna-video-band .dna-video-inner {
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 15px;
+}
+
+.dna-video-band .dna-video-caption {
+	color: #f5f5f5;
+	margin: 15px 0;
+}
+
+.dna-video-band .youtube {
+	cursor: pointer;
+}
+
+.dna-video-band .youtube img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+@media (max-width: 767px) {
+	.dna-post .dna-quote {
+		font-size: 20px;
+	}
+
+	.dna-post .dna-panel {
+		padding: 20px;
+	}
+}
+</style>
+
+<div class="featured-blog-img">
+	<div id="blog-hero" class="bg33-md bg40-sm bg-half-xs dark-boxshadow" itemprop="image" title="{{ page.title | escape }}">
+		<div class="center-pos">
+			<header class="txt-center">
+				<p class="dna-hero-kicker">DNA OF A SPORTS PHOTO / EP. 001</p>
+				<h1 style="margin-bottom: 10px;">{{ page.title }}</h1>
+				<div class="post-details">
+					<span class="post-date"><i class="fa fa-calendar" aria-hidden="true"></i> {{ page.date | date: "%b %-d, %Y" }}</span>
+					<span class="post-author"> &nbsp; | &nbsp; By {{ page.author }}</span>
+				</div>
+				<ul class="tags">
+					<i class="fa fa-tags" aria-hidden="true"></i> {% for tag in page.tags %}
+					<li class="tag-item">
+						<a href="{{ site.baseurl }}/blog/tags/#{{ tag | replace: '/r/', 'r-' | remove: ' ' | remove: '.'}}">{{ tag }}</a>
+					</li>
+					{% endfor %}
+				</ul>
+			</header>
+		</div>
+	</div>
+</div>
+<div class="creative-content">
+	<div class="row max-850 dna-post">
+		<div class="col-xs-12">
+			<h2>What if one of the most iconic sports photographs ever made had been red instead of blue?</h2>
+			<p>Turns out, it all came down to what Michael Jordan wore one morning in July of 1987. But the story of Walter Iooss Jr.’s <em>Blue Dunk</em> is about much more than basketball. It’s about color, visual hierarchy, shadows and the creative advantage of thinking like a designer before picking up a camera.</p>
+			<p>Photographers have a strange habit of convincing themselves their next great photograph is hiding inside a piece of equipment they don’t own yet. I say that as someone who has spent a concerning amount of money testing the theory. Iooss, meanwhile, made this masterpiece with a little help from something available at the hardware store: paint. Absolutely terrible autofocus. Exceptional creative potential.</p>
+		</div>
+	</div>
+	<!-- Existing site YouTube component; uses your current .youtube JS handler. -->
+	<div class="clearfix" style="padding: 20px;"></div>
+	<div class="row dna-video-band">
+		<div class="col-xs-12 nopad">
+			<div class="row bg-inverse" style="padding-top:5%; padding-bottom:5%;">
+				<div itemscope itemtype="https://schema.org/VideoObject" class="row max-1080 row-eq-height dna-video-inner">
+					<meta itemprop="thumbnailUrl" content="{{ hero_image }}" />
+					<meta itemprop="uploadDate" content="{{ page.video_upload_date }}" />
+					<meta itemprop="embedUrl" content="https://www.youtube.com/embed/{{ page.yt-url }}?rel=0" />
+					<meta itemprop="name" content="The Genius Behind Michael Jordan's Iconic Dunk Photo" />
+					<meta itemprop="description" content="{{ page.description | escape }}" />
+					<div class="col-xs-12 col-sm-10 col-sm-offset-1">
+						<h2 class="txt-center" style="color:#f5f5f5; margin-top:0;">Watch Episode 001</h2>
+						<div class="embed-responsive embed-responsive-16by9">
+							<div class="youtube" id="{{ page.yt-url }}">
+								<img data-src="{{ hero_image }}" width="100%" class="thumb lazyload" alt="Play DNA of a Sports Photo Episode 001: Michael Jordan's Blue Dunk" />
+							</div>
+						</div>
+						<p class="dna-video-caption txt-center">DNA OF A SPORTS PHOTO / EP. 001 &middot; Approximately 14 minutes</p>
+						<div class="txt-center"><a target="_blank" rel="noopener noreferrer" href="https://youtu.be/{{ page.yt-url }}" class="btn btn-warning action-link" title="Watch Episode 001 on YouTube">Watch on YouTube</a></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="clearfix" style="padding: 20px;"></div>
+	<div class="row max-850 dna-post">
+		<div class="col-xs-12">
+			<nav class="dna-toc" aria-label="In this article">
+				<p class="dna-kicker">In this article</p>
+				<ul>
+					<li><a href="#the-story">The story behind the Blue Dunk</a></li>
+					<li><a href="#red-dunk">The Red Dunk that never was</a></li>
+					<li><a href="#color">Color as composition</a></li>
+					<li><a href="#shadow">The second athlete: shadows and asymmetrical balance</a></li>
+					<li><a href="#perspective">Making the familiar unfamiliar</a></li>
+					<li><a href="#gear">Why the idea mattered more than the camera</a></li>
+					<li><a href="#exercise">How to apply these lessons to your photography</a></li>
+				</ul>
+			</nav>
+			<h2 id="the-story">The story behind Michael Jordan’s Blue Dunk</h2>
+			<p>In July 1987, <em>Sports Illustrated</em> sent Walter Iooss Jr. to a basketball camp in Lisle, Illinois. The assignment was to photograph Michael Jordan. Iooss could have made a perfectly good set of conventional basketball photographs, but he had a different idea: use an elevated viewpoint to turn Jordan’s shadow into part of the composition.</p>
+			<p>The idea grew out of an earlier tennis concept. For the basketball shoot, Iooss arranged a hoop, a lift and two painted areas in a parking lot. Instead of accepting the environment as it existed, he built a visual environment around the photograph he imagined. Meanwhile, I’m usually just happy if the athletic director remembered to unlock the gym.</p>
+			<p>The original photograph is held in the collection of the Smithsonian’s National Museum of African American History and Culture. <a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://nmaahc.si.edu/object/nmaahc_2016.164.15">View Walter Iooss Jr.’s original Blue Dunk in the Smithsonian collection</a>.</p>
+			<figure>
+				<img class="img-responsive" src="{{ dna_assets | append: 'parking-lot-setup.webp' }}" alt="Conceptual illustrated layout of the two painted parking-lot areas, basketball hoop and elevated camera position" loading="lazy" decoding="async">
+				<figcaption>Conceptual reconstruction from the episode. The setup illustrates the creative planning, not a surveyed layout of the actual location.</figcaption>
+			</figure>
+			<h2 id="red-dunk">The Red Dunk that never was</h2>
+			<p>Iooss had one variable he couldn’t control: Jordan’s uniform. His solution was to prepare two contrasting backgrounds. In <a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.theguardian.com/artanddesign/2021/may/05/walter-iooss-michael-jordan-best-photograph-slam-dunk-from-above">his own account of the shoot in The Guardian</a>, Iooss describes how the alternate court could have produced an entirely different version of the photograph.</p>
+			<p>Jordan arrived in red. The Blue Dunk was born. In the episode, I visualize the alternative with an AI-assisted hypothetical reconstruction. And I’ll say it here, too: I prefer the red version as a graphic design experiment. Six NBA championships. Five MVP awards. One questionable wardrobe decision on what was clearly the most important day for graphic design in July 1987.</p>
+			<div class="row" style="margin-top:20px; margin-bottom:20px;">
+				<div class="col-xs-12 col-sm-6">
+					<figure><img class="img-responsive" src="{{ dna_assets | append: 'blue-dunk.jpg' }}" alt="Walter Iooss Jr.’s 1987 overhead photograph of Michael Jordan in red against a blue court, with his shadow visible" loading="lazy" decoding="async">
+						<figcaption><strong>Plan A: The Blue Dunk</strong><br>Original photograph by Walter Iooss Jr., 1987. Red uniform against a blue court.</figcaption>
+					</figure>
+				</div>
+				<div class="col-xs-12 col-sm-6">
+					<figure><img class="img-responsive" src="{{ dna_assets | append: 'red-dunk-hypothetical.webp' }}" alt="Hypothetical reconstruction showing a white uniform against a red court" loading="lazy" decoding="async">
+						<figcaption><strong>Plan B: The Red Dunk</strong><br>AI-assisted hypothetical reconstruction of a white uniform against a red court. Not a historical photograph or an authentic Iooss image.</figcaption>
+					</figure>
+				</div>
+			</div>
+			<p>The important difference is not simply red versus blue. It’s the relationship between hue and tonal contrast. The hypothetical white uniform creates a more obvious lightness difference against the red ground. Remove the color and that difference becomes easier to evaluate. To my eye, the alternate version offers an even clearer visual hierarchy. That doesn’t make the original any less extraordinary.</p>
+			<p>Iooss’s real achievement was preparing for uncertainty. He wasn’t committed to a particular color. He was committed to a visual objective: making the athlete stand out.</p>
+			<h2 id="color">Color as composition: establishing visual hierarchy</h2>
+			<p>Temporarily forget that the subject is Michael Jordan. Reduce the photograph to a large blue field, a small red shape, a dark silhouette and a few geometric forms. Sorry, Mike. You’re an extremely talented red blob for the purposes of this exercise.</p>
+			<p>Our visual system responds to differences in brightness, hue, edges and shape. Iooss uses those differences to establish relationships between the elements. There are very few competing details. The background isn't an afterthought; it gives the subject and shadow room to command attention.</p>
+			<p>That’s a fundamental lesson from graphic design: you establish importance through relationships. A bright subject becomes more prominent against a dark ground. A saturated accent can stand out within a restrained palette. A clean background can make the same athlete far easier to read.</p>
+			<blockquote class="dna-quote">You can’t make everything important.</blockquote>
+			<p>Before asking how to make your subject more interesting, consider whether you can make everything surrounding it less distracting. Sometimes the best compositional decision is simply moving until the scoreboard, advertising or guy eating a hot dog disappears.</p>
+			<h2 id="shadow">The second athlete: shadows and asymmetrical balance</h2>
+			<p>There’s another athlete in this photograph who never made the Chicago Bulls roster: Michael Jordan’s shadow. Career points: zero. Visual weight: elite.</p>
+			<p>The silhouette is a second representation of the same athletic gesture. It has no face, jersey number or fabric detail, yet it still communicates movement. One representation is photographic; the other is graphic.</p>
+			<p>Imagine removing the shadow. The dunk is unchanged, but much of the visual activity becomes concentrated near Jordan and the hoop. Restore the shadow and the broader composition starts to feel balanced again.</p>
+			<figure>
+				<img class="img-responsive" src="{{ dna_assets | append: 'asymmetrical-balance.webp' }}" alt="Diagram of unequal visual elements balanced around a fulcrum to demonstrate asymmetrical composition" loading="lazy" decoding="async">
+				<figcaption>Asymmetrical balance: elements do not have to mirror each other to counterbalance their visual weight. Original educational illustration from DNA OF A SPORTS PHOTO.</figcaption>
+			</figure>
+			<p>Asymmetrical balance depends on the perceived weight of elements, including their contrast, size, complexity and placement. Think of a seesaw rather than a mirror. The silhouette provides a counterweight to the athlete and hoop while giving the surrounding blue space a compositional purpose.</p>
+			<p>Photographers are trained to think about the quality of light. But the absence of light can create a graphic element just as interesting as the illuminated subject. A shadow isn’t always a problem to solve. Sometimes it’s the photograph.</p>
+			<h2 id="perspective">Making the familiar unfamiliar through perspective</h2>
+			<p>We’ve seen countless photographs of Michael Jordan dunking. Familiarity makes those images easy to recognize, but it can also make them easy to overlook. Iooss’s elevated perspective changes the visual language of a familiar subject.</p>
+			<p>From above, the hoop and backboard become geometric forms. The court becomes a color field. The athlete’s shadow becomes an abstract description of movement. The photograph still records basketball, but it also functions as a graphic composition.</p>
+			<p>I’ve photographed more basketball games than I can count, and there’s always a temptation to return to the same baseline position because I know the pictures will work. There’s a difference between knowing how to make a photograph and continuing to discover how a photograph could be made. One keeps you competent. The other keeps you creative.</p>
+			<h2 id="gear">Why the idea mattered more than the camera</h2>
+			<p>According to <a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.si.com/nba/2021/02/17/michael-jordan-walter-iooss-jr-full-frame-newsletter">Sports Illustrated’s retrospective</a>, Iooss used a Canon film camera capable of fourteen frames per second. On film. In 1987. I’ll give the gear enthusiasts a moment to close their eBay tabs.</p>
+			<p>That speed was useful, but a fast camera wouldn’t have painted the parking lot, elevated the photographer, planned the uniform alternatives or turned the shadow into an intentional compositional element. The equipment helped execute an idea. It didn’t supply the idea.</p>
+			<p>Modern cameras make many technical decisions easier. That makes creative decisions more important, not less. What do you want to communicate? What can you change about your relationship to the subject? What can you imagine that isn’t already in front of you?</p>
+			<section class="dna-panel" aria-labelledby="exercise">
+				<p class="dna-kicker dna-accent ">Field assignment / 001</p>
+				<h2 id="exercise">How to steal the idea, not the photograph</h2>
+				<p>On your next sports photography assignment, put the camera down for a moment and identify three things before the action begins.</p>
+				<ol>
+					<li><strong>Background:</strong> Find a clean or distinctive surface that can separate an athlete from the environment.</li>
+					<li><strong>Light:</strong> Look for a patch of light, a strong shadow or an interesting contrast in brightness.</li>
+					<li><strong>Perspective:</strong> Find an accessible, permitted position you haven’t used before.</li>
+				</ol>
+				<p>Imagine how the action might eventually intersect with each of those possibilities. Then wait for the real moment to enter the composition. You’re not manufacturing the event. You’re preparing to recognize an opportunity.</p>
+				<p><strong class="dna-accent">Give luck something to work with.</strong></p>
+			</section>
+			<h2 id="dna">The DNA of this photograph</h2>
+			<p>No photographer thinks in yellow lines. The analytical diagrams in this series aren’t intended to reconstruct Iooss’s exact thought process. They reveal relationships we can learn to recognize: contrast, hierarchy, asymmetrical balance, abstraction and perspective.</p>
+			<p>Studying these relationships isn’t about memorizing compositional rules. It’s about developing a visual vocabulary. The more possibilities we recognize, the more possibilities we can bring to our own photography.</p>
+			<p>Iooss arrived with an idea, developed it, prepared for uncertainty and used photography to bring it into existence.</p>
+			<blockquote class="dna-quote">Great photographs aren’t always found. Sometimes they’re designed.</blockquote>
+			<section class="dna-divider" aria-labelledby="references">
+				<h2 id="references" class=" h4">Sources and further reading</h2>
+				<ul>
+					<li><a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://nmaahc.si.edu/object/nmaahc_2016.164.15">Smithsonian NMAAHC: Blue Dunk, Lisle, Ill. 1987</a>: collection record and original image.</li>
+					<li><a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.theguardian.com/artanddesign/2021/may/05/walter-iooss-michael-jordan-best-photograph-slam-dunk-from-above">The Guardian: Walter Iooss on his best photograph</a>: photographer’s account of the shoot and alternate color plan.</li>
+					<li><a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.si.com/nba/2021/02/17/michael-jordan-walter-iooss-jr-full-frame-newsletter">Sports Illustrated: Photographing Michael Jordan During Bulls’ Last Dance</a>: assignment and equipment context.</li>
+				</ul>
+				<p class="small">Historical photograph by Walter Iooss Jr. The visual interpretation, hypothetical reconstruction and educational diagrams are presented for analysis; they do not establish the photographer’s exact intentions. The hypothetical Red Dunk is not an archival image.</p>
+			</section>
+			<aside class="dna-divider" aria-labelledby="about-author">
+				<h2 id="about-author" class="h4 ">About the author</h2>
+				<p>Ross Harried is a Wisconsin-based sports photographer, graphic designer and founder of Second Crop Creative. With a Bachelor of Fine Arts in Graphic Design from the University of Wisconsin-Stout, he explores the intersection of photography, design and visual storytelling through DNA OF A SPORTS PHOTO, a series dedicated to understanding why great photographs work.</p>
+				<p><a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.instagram.com/secondcropcreative/">Follow Second Crop Creative on Instagram</a> or <a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://youtu.be/{{ page.yt-url }}">watch the full episode on YouTube</a>.</p>
+				<p class="dna-kicker">Learn to see differently. / #MakePhotographyArtAgain</p>
+			</aside>
+		</div>
+	</div>
+</div>

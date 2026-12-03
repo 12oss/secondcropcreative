@@ -11,7 +11,7 @@ tags:
   - Beer
   - I still Like Beer
 excerpt: Brett Michael Kavanaugh is an Associate Justice of the Supreme Court of the United States. He Likes Beer...
-image: /blog/images/20190328-mashup-beer.jpg
+image: https://cdn.secondcropcreative.com/blog/20190328-mashup-beer.jpg
 yt-url: kgmETcl_cbY
 ---
 <style type="text/css">
@@ -93,7 +93,7 @@ yt-url: kgmETcl_cbY
 					<!-- Centered Next to image -->
 					<div class="col-xs-12 col-sm-10">
 						<div class="embed-responsive embed-responsive-16by9">
-							<meta itemprop="thumbnailURL" content="http://secondcropcreative.com{{ page.image }}" />
+							<meta itemprop="thumbnailURL" content="{{ page.image | absolute_url }}" />
 							<meta itemprop="uploadDate" content="March 18, 2019" />
 							<meta itemprop="embedURL" content="http://youtube.com/embed/{{ page.yt-url }}?rel=0&hd=1" />
 							<meta itemprop="name" content="{{ page.title }}" />

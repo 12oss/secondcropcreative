@@ -84,7 +84,7 @@ div#darken-bg:before {
 }
 
 .pagination a {
-	border: #ccc 1px solid;
+	border: #ccc 1px solid #ccc;
 	color: #999;
 	line-height: 3;
 }
@@ -106,8 +106,14 @@ a.no-border {
 			<section class="recent-blog-posts">
 				{% assign sorted = paginator.posts %}
 				{% for post in sorted %}
+
+				{% assign blog_image = post.image | default: "/assets/css/images/fb-share-icon.png" %}
+				{% unless blog_image contains '://' %}
+					{% assign blog_image = blog_image | prepend: site.cdn_url %}
+				{% endunless %}
+
 				<article class="lazyload">
-					<div id="darken-bg" class="bg50-md vh40-sm bg-half-xs dark-boxshadow" style="background-image:url('{{ site.cdn_url }}{{ post.image | default: "/assets/css/images/fb-share-icon.png" }}');" itemprop="image" title="{{ post.title }}">
+					<div id="darken-bg" class="bg50-md vh40-sm bg-half-xs dark-boxshadow" style="background-image:url('{{ blog_image }}');" itemprop="image" title="{{ post.title }}">
 						<div class="center-pos">
 							<div class="txt-center">
 								<h1 style="margin-bottom:10px;">
@@ -133,30 +139,7 @@ a.no-border {
 				</article>
 				{% endfor %}
 			</section>
-			{% if paginator and paginator.total_pages > 1 %}
-			<div class="pagination">
-				{% if paginator.previous_page %}
-				<a class="no-border" href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}"><i class="fa fa-angle-double-left" aria-hidden="true" title="previous_page"></i></a>
-				{% else %}
-				<span></span>
-				{% endif %}
-				{% for p in (1..paginator.total_pages) %}
-				{% if p == paginator.page %}
-				<span class="selected-page">{{ p }}</span>
-				{% elsif p == 1 %}
-				<a href="{{ site.baseurl }}/blog/">{{ p }}</a>
-				{% else %}
-				<a href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', p }}">{{ p }}</a>
-				{% endif %}
-				{% endfor %}
-				{% if paginator.next_page %}
-				<a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}"><i class="fa fa-angle-double-right" aria-hidden="true" title="next_page"></i></a>
-				{% else %}
-				<span></span>
-				{% endif %}
-			</div>
-			{% endif %}
-			<!--end PAGINATION-->
+			{% include blog-pagination.html %}
 		</div>
 	</div>
 </div>
