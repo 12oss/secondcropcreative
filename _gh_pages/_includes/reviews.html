@@ -1,0 +1,26 @@
+{%- comment -%} Client quotes from _data/reviews.yml. Use: include reviews.html page="home" dark=true {%- endcomment -%}
+<style>
+.rv { max-width: 1080px; margin: 0 auto; padding: 35px 20px 20px; text-align: center; }
+.rv h2 { text-transform: none; margin-bottom: 22px; }
+.rv-grid { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 -10px; }
+.rv blockquote { flex: 1 1 260px; max-width: 360px; margin: 0 10px 20px; padding: 20px; border: 0; border-top: 3px solid #6e9628; background: #fff; color: #333; text-align: left; font-size: 16px; line-height: 1.55; }
+.rv blockquote p { margin: 0 0 12px; font-size: 16px; }
+.rv blockquote footer { color: #666; font-size: 13px; text-align: left; margin: 0; padding: 0; border: 0; background: none; }
+.rv blockquote footer:before { content: ""; }
+.rv-more { font-size: 16px; }
+.rv-dark { max-width: none; background: #161616; color: #fff; }
+.rv-dark .rv-grid { max-width: 1100px; margin: 0 auto; }
+.rv-dark .rv-more a { color: #fff; text-decoration: underline; }
+</style>
+<section class="rv{% if include.dark %} rv-dark{% endif %}">
+  <h2>{{ include.heading | default: "What clients say" }}</h2>
+  <div class="rv-grid">
+    {% for r in site.data.reviews.quotes %}{% if r.pages contains include.page %}
+    <blockquote>
+      <p>“{{ r.quote }}”</p>
+      <footer>{{ r.name }}, Google review</footer>
+    </blockquote>
+    {% endif %}{% endfor %}
+  </div>
+  <p class="rv-more"><a href="{{ site.data.reviews.google_url }}" target="_blank" rel="noopener">{{ site.data.reviews.summary }}</a></p>
+</section>

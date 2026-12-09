@@ -1,0 +1,462 @@
+# Every word and image on /portfolio/ lives here. Empty values ("") are hidden.
+
+page:
+  name: "Ross Harried"
+  # TEMPORARY: LinkedIn link that stops working around Dec 24, 2026. Replace with a
+  # saved copy, e.g. /portfolio/images/ross-harried.jpg. "" hides the photo.
+  photo: "/portfolio/images/ross-harried.jpg"
+  line: "Web design, creative direction and photography"
+  # Intro under your name: the payoff line, then the experience behind it.
+  lead: "I take a campaign from first idea to finished page, and I can shoot the pictures too."
+  intro: "I’ve spent more than 15 years in retail, working my way from catalog retouching to web creative direction. Along the way I’ve led a web team, helped launch newly acquired brands and mentored junior designers. Oh, and after I work my 9-to-5, I work my 5-to-9, filing sports photos on deadline for news agencies and photo wire services, or chasing the light at a concert. As if I didn’t have enough stress in my life."
+  email: "hello@secondcropcreative.com"
+  phone: "608.492.0235"
+  about: "Fine art degree. Nearly 20 years behind the camera. Based in Monroe, Wisconsin."
+  resume_url: ""   # optional: path to your designed résumé, e.g. /portfolio/your-file.pdf
+
+# Images load from this site. After uploading portfolio/images to your CDN,
+# swap these two lines for the two commented ones below.
+image_base: "/portfolio/images/"
+thumb_base: "/portfolio/images/thumbs/"
+thumb_ext: ".webp"   # previews are WebP copies; clicking one opens the full image
+video_base: "/portfolio/videos/"   # each ad needs name.mp4 and a name.webp still
+# image_base: "https://cdn.secondcropcreative.com/cdn-cgi/image/width=1600,quality=88,format=auto/portfolio/images/"
+# thumb_base: "https://cdn.secondcropcreative.com/cdn-cgi/image/width=1200,quality=85,format=auto/portfolio/images/"
+# thumb_ext: ""   # use this with the CDN thumb_base above
+
+# The first screen: three views of your lead campaign.
+hero:
+  email: { file: hh-email.jpg, alt: "Holidays, Handled deal email" }
+  main:  { file: hh-homepage.jpg, width: 1600, height: 1695, alt: "Holidays, Handled homepage" }
+  phone: { file: hh-mobile.jpg, alt: "Holidays, Handled on a phone" }
+
+# Row types:
+#   (none)      images side by side at the same height. ratio = width / height.
+#   kind: pages large homepage previews, two across.
+#   kind: wall  email previews in a grid. columns sets how many across.
+# Clicking any image opens the whole piece.
+projects:
+  - id: holidays-handled
+    nav: "Holiday campaign"
+    title: "Holidays, Handled"
+    summary: "Montgomery Ward, holiday 2026. One system for color, type, motifs and product settings, carried across homepage, email and phone."
+    role: "Creative direction and design"
+    result: ""   # only numbers you can back up
+    rows:
+      - images:
+          - { file: hh-styleguide.jpg, ratio: 1.75, alt: "Holidays, Handled style guide" }
+          - { file: hh-landing.jpg, ratio: 0.99, alt: "Holidays, Handled landing page" }
+
+  - id: ashro
+    nav: "Ashro"
+    title: "Ashro"
+    summary: "Homepages and email, 2019 to 2022."
+    role: ""
+    result: ""
+    rows:
+      - kind: pages
+        images:
+          - { file: ashro-home-light-shine.jpg, alt: "Ashro homepage: Let your light shine, queens" }
+          - { file: ashro-home-queen.jpg, alt: "Ashro homepage: Dress like the queen you are" }
+          - { file: ashro-home-luxe.jpg, alt: "Ashro homepage: Cyber sale" }
+          - { file: ashro-home-favored.jpg, alt: "Ashro homepage: Blessed and highly favored" }
+      - kind: wall
+        columns: 5
+        images:
+          - { file: ashro-email-day-night.jpg, alt: "Ashro email: Day and night jacket dresses" }
+          - { file: ashro-email-inner-queen.jpg, alt: "Ashro email: Your inner queen needs a new outfit" }
+          - { file: ashro-email-formal-informal.jpg, alt: "Ashro email: Formal and informal" }
+          - { file: ashro-email-ablaze.jpg, alt: "Ashro email: Set your beauty ablaze" }
+          - { file: ashro-email-radiate.jpg, alt: "Ashro email: Radiate" }
+          - { file: ashro-email-mlk.jpg, alt: "Ashro email honoring Dr. Martin Luther King Jr." }
+          - { file: ashro-email-color-splash.jpg, alt: "Ashro email: Color-splash me" }
+          - { file: ashro-email-fierce.jpg, alt: "Ashro email: Fierce fashions" }
+          - { file: ashro-email-the-bomb.jpg, alt: "Ashro email: The new striped jumpsuit" }
+          - { file: ashro-email-speak-boldly.jpg, alt: "Ashro email: Speak boldly" }
+
+  - id: ginnys
+    nav: "Ginny’s"
+    title: "Ginny’s"
+    summary: "Homepages and email, 2023 to 2026."
+    role: ""
+    result: ""
+    rows:
+      - images:
+          - { file: gb-home-cyber.jpg, ratio: 0.99, alt: "Ginny’s 2026 Cyber Event homepage" }
+          - { file: gb-home-ginormous.jpg, ratio: 1.81, alt: "Ginny’s Ginormous Days homepage" }
+      - kind: wall
+        columns: 5
+        images:
+          - { file: gb-email-harvest.jpg, alt: "Ginny’s email: Fall into harvest time" }
+          - { file: gb-email-welcome.jpg, alt: "Ginny’s welcome email" }
+          - { file: gb-email-ginormous.jpg, alt: "Ginny’s email: Ginormous Days" }
+          - { file: gb-email-cooking.jpg, alt: "Ginny’s email: Get cooking with Ginny’s" }
+          - { file: gb-home-cyber-mobile.jpg, alt: "Ginny’s Cyber Event on a phone" }
+          - { file: gb-email-nacho.jpg, alt: "Ginny’s email: Nacho average cooking" }
+          - { file: gb-email-summer.jpg, alt: "Ginny’s email: How to summer" }
+          - { file: gb-email-fall.jpg, alt: "Ginny’s email: Fall is food, family and fun" }
+          - { file: gb-email-easter.jpg, alt: "Ginny’s email: Easter dinner prepared with love" }
+          - { file: gb-email-spring.jpg, alt: "Ginny’s email: New spring arrivals" }
+
+  - id: wards
+    nav: "Montgomery Ward"
+    title: "Montgomery Ward"
+    summary: "Homepages, email and social."
+    role: ""
+    result: ""
+    rows:
+      - images:
+          - { file: mw-home-summer.jpg, ratio: 1.92, alt: "Montgomery Ward summer homepage" }
+          - { file: mw-home-love.jpg, ratio: 2.7, alt: "Montgomery Ward Valentine’s homepage" }
+      - kind: wall
+        columns: 5
+        images:
+          - { file: mw-home-july.jpg, alt: "Wards mobile homepage: 4th of July clearance" }
+          - { file: mw-home-memorial.jpg, alt: "Wards mobile homepage: Memorial Day sale" }
+          - { file: mw-home-moms.jpg, alt: "Wards mobile homepage: Make Mom’s Day" }
+          - { file: mw-home-rewards.jpg, alt: "Wards mobile homepage: reWards Days" }
+          - { file: mw-home-outdoor.jpg, alt: "Wards mobile homepage: Outdoor living" }
+      - kind: wall
+        columns: 5
+        images:
+          - { file: mw-email-spend-more.jpg, alt: "Wards email: Spend more, save more" }
+          - { file: mw-email-noteworthy.jpg, alt: "Wards email: New and noteworthy" }
+          - { file: mw-email-chef.jpg, alt: "Wards email: Chef-level quality" }
+          - { file: mw-email-easter.jpg, alt: "Wards email: Prep your best Easter feast" }
+          - { file: mw-email-bed-bath.jpg, alt: "Wards email: Annual reWards bed and bath sale" }
+          - { file: mw-email-summer-fun.jpg, alt: "Wards email: Summer fun starts here" }
+          - { file: mw-email-outdoor.jpg, alt: "Wards email: Big transformations, small payments" }
+          - { file: mw-email-kitchen.jpg, alt: "Wards email: Pro-kitchen gear for less" }
+          - { file: mw-email-dads.jpg, alt: "Wards email: Father’s Day gifts" }
+          - { file: mw-email-presidents.jpg, alt: "Wards email: President’s Day sale" }
+      - images:
+          - { file: mw-social-tech.jpg, ratio: 1.13, alt: "Wards social post: Tech you love" }
+          - { file: mw-social-cozy.jpg, ratio: 1.13, alt: "Wards social post: Stay cozy this winter" }
+          - { file: mw-social-winter-rush.jpg, ratio: 1.0, alt: "Wards social post: Winter Rush" }
+          - { file: mw-social-wellness.jpg, ratio: 1.13, alt: "Wards social post: Your wellness, your way" }
+
+  - id: display-ads
+    nav: "Display ads"
+    title: "Animated display ads"
+    summary: "Montgomery Ward. Each campaign is cut to fit its placements, from widescreen to vertical."
+    role: ""
+    result: ""
+    rows:
+      - kind: video
+        caption: "Wards Wins"
+        videos:
+          - { file: wards-wins-16x9, ratio: 1.7778, alt: "Wards Wins animated ad, widescreen" }
+          - { file: wards-wins-1x1, ratio: 1, alt: "Wards Wins animated ad, square" }
+          - { file: wards-wins-9x16, ratio: 0.5625, alt: "Wards Wins animated ad, vertical" }
+      - kind: video
+        caption: "Summer Solutions"
+        videos:
+          - { file: wards-summer-16x9, ratio: 1.7778, alt: "Wards Summer Solutions animated ad, widescreen" }
+          - { file: wards-summer-1x1, ratio: 1, alt: "Wards Summer Solutions animated ad, square" }
+      - kind: video
+        caption: "Wards Credit pre-qualification"
+        videos:
+          - { file: wards-credit-16x9, ratio: 1.7778, alt: "Wards Credit animated ad, widescreen: Unlock your buying power" }
+          - { file: wards-credit-9x16, ratio: 0.5625, alt: "Wards Credit animated ad, vertical: Unlock your buying power" }
+
+  - id: product-photography
+    nav: "Product photography"
+    title: "Product photography"
+    summary: "Coins and collectibles shot on black, styled on the desk and set up for the holidays, plus a macro clip."
+    role: ""
+    result: ""
+    motion_noun: "video"
+    rows:
+      - kind: wall
+        columns: 3
+        photos: true
+        images:
+          - { file: pp-coronation-set.jpg, alt: "Gold Coronation proof coin in a graded holder on black, with its certificate and purple presentation folder" }
+          - { file: pp-silver-proof-desk.jpg, alt: "Silver proof coin with a royal portrait in a graded holder on a walnut desk beside a black display box" }
+          - { file: pp-angel-macro.jpg, alt: "Close-up of a gold winged figure set into a silver coin" }
+          - { file: pp-gold-eagle-set.jpg, alt: "Five gold Eagle coins in graded holders stacked in a pyramid on a walnut desk" }
+          - { file: pp-eagle-holiday.jpg, alt: "Silver eagle in a graded holder with a Merry Christmas card, pinecones and berries" }
+          - { file: pp-dragon-macro.jpg, alt: "Macro of a gold dragon coin, with scales and flames in raised relief" }
+      - kind: video
+        videos:
+          - { file: pp-coronation-16x9, ratio: 1.7778, alt: "Slow macro of a gold proof coin with a crown and heraldic crest" }
+
+  - id: beauty-boutique
+    nav: "Beauty Boutique"
+    title: "Beauty Boutique"
+    summary: "Homepages, email and social, 2024 to 2025."
+    role: ""
+    result: ""
+    rows:
+      - kind: wall
+        columns: 5
+        images:
+          - { file: bb-home-why-pay-more.jpg, alt: "Beauty Boutique homepage: Why pay more" }
+          - { file: bb-email-red-door.jpg, alt: "Beauty Boutique email: Elizabeth Arden Red Door" }
+          - { file: bb-home-whats-new.jpg, alt: "Beauty Boutique homepage: What’s new" }
+          - { file: bb-email-designer-scents.jpg, alt: "Beauty Boutique email: Designer scents" }
+          - { file: bb-home-passion.jpg, alt: "Beauty Boutique homepage: Indulge your passion" }
+      - images:
+          - { file: bb-social-moms.jpg, ratio: 0.8, alt: "Beauty Boutique social post: Say I love you" }
+          - { file: bb-social-body-mist.jpg, ratio: 0.8, alt: "Beauty Boutique social post: Revlon Charlie body mist" }
+          - { file: bb-social-pajamas.jpg, ratio: 0.8, alt: "Beauty Boutique social post: Plaid pajama set" }
+
+  - id: essentials
+    nav: "Essentials"
+    title: "Essentials"
+    summary: "Homepages and email, 2024 to 2025."
+    role: ""
+    result: ""
+    rows:
+      - kind: wall
+        columns: 5
+        images:
+          - { file: es-home-winter.jpg, alt: "Essentials homepage: Winter sale" }
+          - { file: es-email-winter.jpg, alt: "Essentials email: Winter sale and gift ideas" }
+          - { file: es-home-holiday.jpg, alt: "Essentials homepage: Holiday sale" }
+          - { file: es-email-dresses.jpg, alt: "Essentials email: New summer dresses" }
+          - { file: es-email-cyber.jpg, alt: "Essentials email: Cyber sale" }
+
+  - id: tender-filet
+    nav: "Tender Filet"
+    title: "The Tender Filet"
+    summary: "Holiday homepages and email, 2025."
+    role: ""
+    result: ""
+    rows:
+      - kind: wall
+        columns: 5
+        images:
+          - { file: tf-email-black-friday.jpg, alt: "Tender Filet email: Black Friday deals" }
+          - { file: tf-home-christmas.jpg, alt: "Tender Filet homepage: Gather around great taste" }
+          - { file: tf-email-cyber-monday.jpg, alt: "Tender Filet email: Cyber Monday deals" }
+          - { file: tf-home-winter.jpg, alt: "Tender Filet homepage: Winter stock-up" }
+          - { file: tf-email-christmas.jpg, alt: "Tender Filet email: Celebrate more, spend less" }
+
+  - id: account-checkout
+    nav: "Account and checkout"
+    title: "Account and checkout"
+    summary: "Montgomery Ward, web and mobile. Next payment and credit status up top, with sign-in and guest checkout on one screen."
+    role: ""
+    result: ""
+    rows:
+      - images:
+          - { file: account-dashboard.jpg, ratio: 1.04, alt: "Mobile account dashboard" }
+          - { file: checkout-signin.jpg, ratio: 0.76, alt: "Mobile checkout" }
+          - { file: checkout-desktop.jpg, ratio: 2.27, alt: "Desktop checkout" }
+
+  - id: credit-emails
+    nav: "Credit emails"
+    title: "Credit email system"
+    summary: "Ginny’s and Montgomery Ward, 2026. One modular layout that leads with what matters to each customer."
+    role: ""
+    result: ""
+    rows:
+      - kind: wall
+        columns: 3
+        images:
+          - { file: credit-gb-no-balance.jpg, alt: "Ginny’s available buying power email" }
+          - { file: credit-gb-increase.jpg, alt: "Ginny’s credit limit increase email" }
+          - { file: credit-mw-open-to-buy.jpg, alt: "Montgomery Ward open to buy email" }
+
+  - id: caption-caddie
+    nav: "Caption Caddie"
+    title: "Caption Caddie"
+    summary: "A captioning and metadata tool I’m building for sports photographers. It works from rosters, live scores and box scores to suggest captions, IPTC metadata and keywords in seconds, and the photographer reviews every caption before it goes out. Now in beta with local high school and club sports."
+    role: "Product vision, user experience, features and testing"
+    result: ""
+    # Linked from captioncaddie.app for now. These are large files: replace each "url"
+    # with a "file" in portfolio/images once smaller copies are saved.
+    rows:
+      - images:
+          - { url: "https://captioncaddie.app/assets/images/screenshots/session-caption.png", ratio: 1.7, alt: "Caption Caddie caption review screen" }
+          - { url: "https://captioncaddie.app/assets/images/screenshots/session-cull.png", ratio: 1.7, alt: "Caption Caddie photo culling screen" }
+      - images:
+          - { url: "https://captioncaddie.app/assets/images/screenshots/session-edit.png", ratio: 1.7, alt: "Caption Caddie editing screen" }
+          - { url: "https://captioncaddie.app/assets/images/screenshots/session-delivery.png", ratio: 1.7, alt: "Caption Caddie delivery screen" }
+
+photography:
+  title: "Photography"
+  summary: "Sports, concerts, portraits and drone. FAA Part 107 certified drone pilot."
+  lead: { link: "/sports/", alt: "Brewers pitcher and dugout celebrating at the 2026 World Series", src: "https://cdn.secondcropcreative.com/cdn-cgi/image/width=1600,quality=85,format=auto/sports/images/2026/20261023-worldseries-game1/20261023-brewers-rays-game1-DSC09395.jpg" }
+  # Two of each below the lead, in columns: sports, concerts, portraits, drone.
+  photos:
+    - { link: "/sports/", label: "Sports", alt: "Wisconsin and USC players tangled up in a tackle", src: "https://cdn.secondcropcreative.com/cdn-cgi/image/width=960,quality=85,format=auto/sports/images/2026/20261024-usc-wisconsin/20261024-wisconsin-usc-DSC00962.jpg" }
+    - { link: "/music/", label: "Concerts", alt: "AFI singer on stage, in black and white", src: "https://cdn.secondcropcreative.com/cdn-cgi/image/width=960,quality=85,format=auto/music/images/2025/20250930-afi/20250930-afi-020.jpg" }
+    - { link: "/portraits/", label: "Portraits", alt: "Senior portrait of a young man standing in a wheat field at sunset", src: "https://cdn.secondcropcreative.com/cdn-cgi/image/width=960,quality=85,format=auto/portraits/images/2026/20260709-ty/20260710-ty-102.jpg" }
+    - { link: "/drone/", label: "Drone", alt: "Overhead view of an orange snowplow clearing a rural road", src: "https://cdn.secondcropcreative.com/cdn-cgi/image/width=960,quality=85,format=auto/drone/images/16-dronefile.jpg" }
+    - { link: "/sports/", label: "Sports", alt: "Wisconsin player photographed from directly above", src: "https://cdn.secondcropcreative.com/cdn-cgi/image/width=960,quality=85,format=auto/sports/images/2025/20251108-wisconsin-washington/20251108-wisconsin-washington-110.jpg" }
+    - { link: "/music/", label: "Concerts", alt: "G Flip singing under stage lights with a fan’s hand raised", src: "https://cdn.secondcropcreative.com/cdn-cgi/image/width=960,quality=85,format=auto/music/images/2024/20240526-gflip/20240526-gflip-014.jpg" }
+    - { link: "/portraits/", label: "Portraits", alt: "Senior portrait of a young woman holding yellow flowers at sunset", src: "https://cdn.secondcropcreative.com/cdn-cgi/image/width=960,quality=85,format=auto/portraits/images/2026/20260926-carli/20260926-carli-076.jpg" }
+    - { link: "/drone/", label: "Drone", alt: "Tractor pulling wagons between tall rows of corn", src: "https://cdn.secondcropcreative.com/cdn-cgi/image/width=960,quality=85,format=auto/drone/images/23-dronefile.jpg" }
+
+# Story videos from the YouTube channel. Click-to-play: YouTube loads only after someone presses play.
+# Thumbnails come from YouTube (i.ytimg.com) unless a film sets `thumb` to a file in thumb_base.
+video:
+  title: "Video"
+  summary: "Stories about the photos and cameras behind famous moments, from my YouTube channel."
+  more: { text: "More on my YouTube channel", link: "https://www.youtube.com/@Secondcropcreative" }
+  films:
+    - { id: "e3yHHJfRUl8", title: "The Photographer Planned Two Versions of This Jordan Photo", meta: "DNA of a Sports Photo, episode 1, 14 min", alt: "Play the video about the Michael Jordan Blue Dunk photograph" }
+    - { id: "C7fAZluRWSE", title: "How NASA Hacked John Glenn’s $40 Camera", meta: "5 min", alt: "Play the video about the camera John Glenn took into space" }
+    - { id: "k2vVP4xqSO8", title: "One Missing Camera Holds Everest’s Biggest Secret", meta: "8 min", alt: "Play the video about the missing camera on Everest" }
+    - { id: "Nweo38uhYHY", title: "Free Hasselblads… If You Can Get to the Moon", meta: "9 min", alt: "Play the video about the Hasselblad cameras left on the Moon" }
+
+seen_in:
+  title: "As seen in"
+  summary: "Outlets and brands that have used my photos, many through wire services. Underlined names open the outlet’s website."
+  # { name, url } links a name to the outlet’s homepage. Plain text is not linked.
+  featured:
+    - { name: "ESPN", url: "https://www.espn.com" }
+    - { name: "Sports Illustrated", url: "https://www.si.com" }
+    - { name: "The New York Times", url: "https://www.nytimes.com" }
+    - { name: "The Washington Post", url: "https://www.washingtonpost.com" }
+    - { name: "BBC", url: "https://www.bbc.com" }
+    - { name: "CNN", url: "https://www.cnn.com" }
+    - { name: "ABC News", url: "https://abcnews.go.com" }
+    - { name: "NBC Sports", url: "https://www.nbcsports.com" }
+    - { name: "CBS Sports", url: "https://www.cbssports.com" }
+    - { name: "Fox Sports", url: "https://www.foxsports.com" }
+    - { name: "The Athletic", url: "https://www.nytimes.com/athletic/" }
+    - { name: "Forbes", url: "https://www.forbes.com" }
+    - { name: "EA Sports", url: "https://www.ea.com/sports" }
+    - { name: "Spotify", url: "https://www.spotify.com" }
+  more:
+    - { name: "AccuWeather", url: "https://www.accuweather.com" }
+    - { name: "Adweek", url: "https://www.adweek.com" }
+    - { name: "Athlon Sports", url: "https://athlonsports.com" }
+    - { name: "Audacy", url: "https://www.audacy.com" }
+    - { name: "Axios", url: "https://www.axios.com" }
+    - { name: "Badger Notes", url: "https://www.badgernotes.com" }
+    - { name: "Barstool Sports", url: "https://www.barstoolsports.com" }
+    - { name: "Bloomberg", url: "https://www.bloomberg.com" }
+    - "Bustle Digital Group"
+    - { name: "BuzzFeed", url: "https://www.buzzfeed.com" }
+    - { name: "CBS News", url: "https://www.cbsnews.com" }
+    - { name: "Condé Nast", url: "https://www.condenast.com" }
+    - { name: "Dow Jones", url: "https://www.dowjones.com" }
+    - { name: "EssentiallySports", url: "https://www.essentiallysports.com" }
+    - { name: "FanSided", url: "https://fansided.com" }
+    - { name: "Fox News", url: "https://www.foxnews.com" }
+    - { name: "France Télévisions", url: "https://www.france.tv" }
+    - "Hearst Newspapers"
+    - "Interfax"
+    - { name: "Just Women’s Sports", url: "https://justwomenssports.com" }
+    - { name: "Katie Couric Media", url: "https://katiecouric.com" }
+    - { name: "LADbible", url: "https://www.ladbible.com" }
+    - { name: "Men’s Journal", url: "https://www.mensjournal.com" }
+    - { name: "MSN", url: "https://www.msn.com" }
+    - { name: "NBC News", url: "https://www.nbcnews.com" }
+    - { name: "Newsweek", url: "https://www.newsweek.com" }
+    - { name: "Nexstar", url: "https://www.nexstar.tv" }
+    - { name: "NowThis", url: "https://nowthisnews.com" }
+    - { name: "NPR", url: "https://www.npr.org" }
+    - "Omaha Productions"
+    - { name: "OutKick", url: "https://www.outkick.com" }
+    - { name: "Outside", url: "https://www.outsideonline.com" }
+    - { name: "Panini America", url: "https://www.paniniamerica.net" }
+    - { name: "People", url: "https://people.com" }
+    - { name: "Popular Science", url: "https://www.popsci.com" }
+    - "Reach"
+    - { name: "RTBF", url: "https://www.rtbf.be" }
+    - "Sky Italia"
+    - { name: "Space.com", url: "https://www.space.com" }
+    - { name: "Spectrum News", url: "https://spectrumnews1.com" }
+    - { name: "Sportico", url: "https://www.sportico.com" }
+    - { name: "The Atlantic", url: "https://www.theatlantic.com" }
+    - { name: "The Christian Science Monitor", url: "https://www.csmonitor.com" }
+    - { name: "The Golf News Net", url: "https://thegolfnewsnet.com" }
+    - { name: "The Guardian", url: "https://www.theguardian.com" }
+    - { name: "The Hill", url: "https://thehill.com" }
+    - { name: "The Hollywood Reporter", url: "https://www.hollywoodreporter.com" }
+    - { name: "The Nation", url: "https://www.thenation.com" }
+    - "The Times"
+    - { name: "The Weather Channel", url: "https://weather.com" }
+    - { name: "TMJ4", url: "https://www.tmj4.com" }
+    - { name: "TT News Agency", url: "https://www.tt.se" }
+    - { name: "U.S. News & World Report", url: "https://www.usnews.com" }
+    - { name: "USA Today Network", url: "https://www.usatoday.com" }
+    - { name: "Vice", url: "https://www.vice.com" }
+    - { name: "Vox Media", url: "https://www.voxmedia.com" }
+    - { name: "Wisconsin State Journal", url: "https://madison.com" }
+    - { name: "WTMJ", url: "https://wtmj.com" }
+    - { name: "Yahoo News", url: "https://news.yahoo.com" }
+    - { name: "Yahoo Sports", url: "https://sports.yahoo.com" }
+    - { name: "Yardbarker", url: "https://www.yardbarker.com" }
+
+# Clients: only people you have worked for directly. Add a line for each new one.
+clients:
+  title: "Clients"
+  summary: "Organizations and brands I’ve worked for directly, plus local businesses and groups around Monroe."
+  # url makes a name a link. Leave it out to show plain text.
+  names:
+    - { name: "Associated Press", url: "https://www.ap.org" }
+    - { name: "EPA", url: "https://www.epaimages.com" }
+    - { name: "Imagn Images", url: "https://imagn.com" }
+    - { name: "ISI Photos", url: "https://www.isiphotos.com" }
+    - { name: "NurPhoto", url: "https://www.nurphoto.com" }
+    - { name: "Wisconsin Badgers", url: "https://uwbadgers.com" }
+    - { name: "LOVB", url: "https://www.lovb.com" }
+    - { name: "American Family Insurance Championship", url: "https://amfamchampionship.com" }
+    - { name: "Discover", url: "https://www.discover.com" }
+    - { name: "Nofence", url: "https://www.nofence.com" }
+    - { name: "YMCA Gymnastics Nationals", url: "https://www.gomotionapp.com/team/ymcagymnastics/page/home" }
+    - { name: "Madison Magazine", url: "https://www.channel3000.com/madison-magazine/" }
+    - { name: "Green County TV", url: "https://greencounty.tv" }
+    - { name: "Global Coin", url: "https://shopglobalcoin.com" }
+
+# Consulting offer. Delete this block to hide the section and its link.
+consulting:
+  title: "Consulting"
+  summary: "Design and photography help for small businesses, retail and online brands, teams and athletic departments, photographers and agencies. Hire me for one project or for ongoing support."
+  groups:
+    - title: "Photo workflow"
+      items:
+        - { name: "Metadata and captions", text: "Captions, keywords, credit and copyright that travel with every file, set up with templates so you aren’t retyping them." }
+        - { name: "Camera to delivery", text: "A repeatable path from memory card to finished picture: ingest, cull, caption, edit and send." }
+        - { name: "File organization", text: "Folder, naming and rating systems, so you can still find a photo seasons later." }
+      note: 'I work in Photo Mechanic, Lightroom and Adobe Bridge, and I’m building my own captioning tool, <a href="#caption-caddie">Caption Caddie</a>.'
+    - title: "Photography"
+      items:
+        - { name: "Product photography", text: "Planning, shooting and art directing product pictures for web, email and print. <a href='#product-photography'>See examples.</a>" }
+        - { name: "Volume photography", text: "School team and individual picture days and other high-volume shoots, planned so every file ends up with the right name." }
+        - { name: "Event photo delivery", text: "Getting pictures from games, concerts and events to clients, sponsors and social channels while they’re still going." }
+    - title: "Design and training"
+      items:
+        - { name: "Creative direction", text: "Campaign concepts, art direction, brand style guides and mentoring for design teams." }
+        - { name: "Web and email design", text: "Homepages, landing pages and email that work on a phone, coded in HTML and CSS if you need that too." }
+        - { name: "Training and workshops", text: "Hands-on sessions on any of this for photographers, designers and in-house teams." }
+  closing: "Not sure which one you need? Tell me what’s eating your time."
+  button: "Email me about consulting"
+
+career:
+  title: "My career"
+  story:
+    - "I grew up on a dairy farm in southern Wisconsin and earned a Bachelor of Fine Arts in graphic design at UW-Stout. I started at Lands’ End in 2010 on seasonal catalog production, retouching and color correction, then came back in 2012 as a web producer, doing front-end coding, design and email in HTML, CSS and JavaScript. I moved up to lead producer, and we had built a team of five developers by the time I left in 2017."
+    - "I left for a web design role to put my graphic design degree to work, and I’ve been a Senior Web Designer since 2022. I look after branding, style guides and web standards for three brands, I’m part of the creative direction on the credit marketing task force, and I helped lead the creative direction and launch of a newly acquired set of brands. I also mentor junior designers and cross-functional teams."
+    - "I started Second Crop Creative in 2015. Today I shoot sports on deadline for wire services. I’ve also photographed concerts since 2012, and I’ve taught photography as an adjunct professor at Blackhawk Technical College."
+    - "My latest project, Caption Caddie, brings both sides together: a product designed around how sports photographers actually work."
+  timeline:
+    - { when: "2026 to now", role: "Product Director", org: "Caption Caddie" }
+    - { when: "2024 to now", role: "Freelance Sports Photographer", org: "ISI Photos, Imagn Images, NurPhoto" }
+    - { when: "2022 to now", role: "Senior Web Designer", org: "" }
+    - { when: "2021 to 2022", role: "Adjunct Professor of Photography", org: "Blackhawk Technical College" }
+    - { when: "2017 to 2022", role: "Web Designer", org: "" }
+    - { when: "2015 to now", role: "Creative Director and Photographer", org: "Second Crop Creative" }
+    - { when: "2012 to 2017", role: "Web Producer, then Lead Producer", org: "Lands’ End" }
+
+skills:
+  - group: "Design"
+    items: "Web and email design, art direction, brand style guides, user experience, display ads, responsive design, web accessibility, mentoring"
+  - group: "Build and tools"
+    items: "HTML, CSS, JavaScript, jQuery, email coding, content management systems, Jekyll, Photoshop"
+  - group: "Still photography"
+    items: "Sports, concerts and live events, portraits, product and volume photography, drone, retouching, color correction, captions and IPTC metadata, Photo Mechanic, Lightroom, Adobe Bridge"
+
+education:
+  - "BFA in Graphic Design, University of Wisconsin-Stout"
+  - "Digital Marketing Certificate, WSB Center for Professional and Executive Development, 2026"
+  - "FAA Part 107 remote pilot certificate"
+
+closing:
+  title: "Have a project in mind?"

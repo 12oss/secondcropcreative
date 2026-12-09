@@ -1,0 +1,79 @@
+<!-- Site-wide structured data: the business, Ross, and the website -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://secondcropcreative.com/#business",
+      "name": "Second Crop Creative",
+      "alternateName": "Second Crop Sports",
+      "description": "Wisconsin sports photography, senior and athlete portraits, drone photography and design by Ross Harried, based in Monroe, Wisconsin.",
+      "url": "https://secondcropcreative.com/",
+      "logo": "https://secondcropcreative.com/assets/css/images/flat-logo-alt.png",
+      "image": "https://cdn.secondcropcreative.com/cdn-cgi/image/width=1200,quality=85,format=jpeg/sports/images/2026/20261127-wisconsin-minnesota/20261127-wisc-mn-6792.jpg",
+      "email": "hello@secondcropcreative.com",
+      "telephone": "+1-608-492-0235",
+      "priceRange": "$$$",
+      "openingHours": "Mo-Su 09:00-17:00",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Monroe",
+        "addressRegion": "WI",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        { "@type": "State", "name": "Wisconsin" },
+        { "@type": "City", "name": "Madison" },
+        { "@type": "City", "name": "Milwaukee" },
+        { "@type": "City", "name": "Green Bay" },
+        { "@type": "City", "name": "Monroe" },
+        { "@type": "AdministrativeArea", "name": "Green County, Wisconsin" }
+      ],
+      "founder": { "@id": "https://secondcropcreative.com/#ross" },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Photography and design services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sports photography", "url": "https://secondcropcreative.com/sports/" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Senior and athlete portraits", "url": "https://secondcropcreative.com/portraits/" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Drone photography", "url": "https://secondcropcreative.com/drone/" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Design and photography consulting", "url": "https://secondcropcreative.com/portfolio/" } }
+        ]
+      },
+      "sameAs": [
+        "https://www.facebook.com/secondcropcreative",
+        "https://www.instagram.com/secondcropcreative",
+        "https://www.youtube.com/c/Secondcropcreativedesign",
+        "https://vimeo.com/secondcropcreative",
+        "https://twitter.com/2cropcreative",
+        "https://www.pinterest.com/secondcrop",
+        "https://www.google.com/maps?cid=943563298499245048"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://secondcropcreative.com/#ross",
+      "name": "Ross Harried",
+      "url": "https://secondcropcreative.com/about/",
+      "jobTitle": ["Sports Photographer", "Creative Director", "Web Designer"],
+      "worksFor": { "@id": "https://secondcropcreative.com/#business" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Monroe", "addressRegion": "WI", "addressCountry": "US" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Wisconsin-Stout" },
+      "knowsAbout": ["Sports photography", "Portrait photography", "Drone photography", "Photojournalism", "Creative direction", "Web design"],
+      "sameAs": [
+        "https://www.linkedin.com/in/rossharried",
+        "https://fstoppers.com/u/secondcropcreative",
+        "https://www.instagram.com/secondcropcreative"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://secondcropcreative.com/#website",
+      "url": "https://secondcropcreative.com/",
+      "name": "Second Crop Creative",
+      "publisher": { "@id": "https://secondcropcreative.com/#business" }
+    }
+  ]
+}
+</script>

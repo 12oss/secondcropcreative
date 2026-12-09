@@ -1,0 +1,259 @@
+---
+layout: default
+title: "Ross Harried: Web Design, Creative Direction and Photography"
+description: "Portfolio and résumé of Ross Harried, web designer, creative director and still photographer in Monroe, Wisconsin. Web, email, brand, sports and concert work."
+image: /portfolio/images/hh-homepage.jpg
+seo_title: "Ross Harried | Web Design & Creative Direction Portfolio"
+---
+{% assign pf = site.data.portfolio %}
+<link rel="stylesheet" href="{{ '/portfolio/portfolio.css' | relative_url }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://secondcropcreative.com/portfolio/",
+  "name": "Ross Harried portfolio",
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://secondcropcreative.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://secondcropcreative.com/portfolio/" }
+    ]
+  },
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://secondcropcreative.com/#ross",
+    "name": "Ross Harried",
+    "url": "https://secondcropcreative.com/portfolio/",
+    "email": "mailto:hello@secondcropcreative.com",
+    "jobTitle": ["Senior Web Designer", "Creative Director", "Photographer"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Monroe", "addressRegion": "WI", "addressCountry": "US" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Wisconsin-Stout" },
+    "knowsAbout": ["Web design", "Email design", "Creative direction", "Brand style guides", "User experience", "Product photography", "Volume photography", "Photo metadata and captioning", "Photo workflow", "Sports photography", "Concert photography", "Portrait photography", "Drone photography"],
+    "sameAs": ["https://fstoppers.com/u/secondcropcreative", "https://www.instagram.com/secondcropcreative"]
+  }
+}
+</script>
+
+<div class="pf">
+  <div class="pf-shell">
+  <div class="pf-wrap pf-top">
+    <div class="pf-id">
+      {% if pf.page.photo and pf.page.photo != "" %}<img class="pf-photo" src="{{ pf.page.photo | escape }}" alt="{{ pf.page.name }}" width="96" height="96" onerror="this.remove()">{% endif %}
+      <div>
+        <h1>{{ pf.page.name }}</h1>
+        <p class="pf-line">{{ pf.page.line }}</p>
+      </div>
+    </div>
+    {% if pf.page.lead and pf.page.lead != "" %}<p class="pf-pitch">{{ pf.page.lead }}</p>{% endif %}
+    {% if pf.page.intro and pf.page.intro != "" %}<p class="pf-intro">{{ pf.page.intro }}</p>{% endif %}
+  </div>
+
+  <nav class="pf-index" aria-label="Portfolio sections">
+    <div class="pf-group">
+      {% for project in pf.projects %}{% if project.nav %}<a href="#{{ project.id }}">{{ project.nav }}</a>{% endif %}{% endfor %}
+    </div>
+    <div class="pf-group">
+      <a href="#photography">Photography</a>
+      {% if pf.video %}<a href="#video">Video</a>{% endif %}
+      {% if pf.seen_in %}<a href="#as-seen-in">As seen in</a>{% endif %}
+      {% if pf.clients %}<a href="#clients">Clients</a>{% endif %}
+      {% if pf.consulting %}<a href="#consulting">Consulting</a>{% endif %}
+      <a href="#career">My career</a>
+    </div>
+    <div class="pf-group">
+      <a href="mailto:{{ pf.page.email }}">Email me</a>
+      {% if pf.page.resume_url and pf.page.resume_url != "" %}<a href="{{ pf.page.resume_url | relative_url }}">Résumé</a>{% endif %}
+    </div>
+  </nav>
+
+  <div class="pf-body">
+  <div class="pf-wrap pf-hero">
+    {% assign src = pf.image_base | append: pf.hero.email.file %}
+    {% assign thumb = pf.thumb_base | append: pf.hero.email.file %}{% if pf.thumb_ext and pf.thumb_ext != "" %}{% assign thumb = thumb | replace: ".jpg", pf.thumb_ext | replace: ".png", pf.thumb_ext %}{% endif %}
+    <a class="pf-hero-side" href="{{ src }}" data-view><img src="{{ thumb }}" alt="{{ pf.hero.email.alt | escape }}" onerror="this.onerror=null;this.src=this.parentNode.href"></a>
+    {% assign src = pf.image_base | append: pf.hero.main.file %}
+    {% assign thumb = pf.thumb_base | append: pf.hero.main.file %}{% if pf.thumb_ext and pf.thumb_ext != "" %}{% assign thumb = thumb | replace: ".jpg", pf.thumb_ext | replace: ".png", pf.thumb_ext %}{% endif %}
+    <a class="pf-hero-main" href="{{ src }}" data-view><img src="{{ thumb }}" alt="{{ pf.hero.main.alt | escape }}" width="{{ pf.hero.main.width }}" height="{{ pf.hero.main.height }}" fetchpriority="high" onerror="this.onerror=null;this.src=this.parentNode.href"></a>
+    {% assign src = pf.image_base | append: pf.hero.phone.file %}
+    {% assign thumb = pf.thumb_base | append: pf.hero.phone.file %}{% if pf.thumb_ext and pf.thumb_ext != "" %}{% assign thumb = thumb | replace: ".jpg", pf.thumb_ext | replace: ".png", pf.thumb_ext %}{% endif %}
+    <a class="pf-hero-side" href="{{ src }}" data-view><img src="{{ thumb }}" alt="{{ pf.hero.phone.alt | escape }}" onerror="this.onerror=null;this.src=this.parentNode.href"></a>
+  </div>
+
+  {% for project in pf.projects %}
+  <section class="pf-wrap pf-project" id="{{ project.id }}">
+    <div class="pf-head">
+      <h2>{{ project.title }}</h2>
+      {% if project.summary and project.summary != "" %}<p>{{ project.summary }}</p>{% endif %}
+      {% if project.role and project.role != "" %}<p>My role: {{ project.role }}</p>{% endif %}
+      {% if project.result and project.result != "" %}<p>Result: {{ project.result }}</p>{% endif %}
+      {% assign ads = project.rows | where: "kind", "video" %}{% if ads.size > 0 %}<p><button type="button" class="pf-motion" data-noun="{{ project.motion_noun | default: 'ads' }}" hidden>Pause {{ project.motion_noun | default: 'ads' }}</button></p>{% endif %}
+    </div>
+    {% for row in project.rows %}
+    {% if row.kind == "video" %}
+    {% if row.caption %}<h3 class="pf-campaign">{{ row.caption }}</h3>{% endif %}
+    <div class="pf-videos">
+      {% for video in row.videos %}
+      <div class="{% if video.ratio > 1 %}pf-wide{% elsif video.ratio < 1 %}pf-tall{% else %}pf-square{% endif %}" style="--r: {{ video.ratio }}"><video src="{{ pf.video_base | append: video.file | append: '.mp4' }}" poster="{{ pf.video_base | append: video.file | append: '.webp' }}" aria-label="{{ video.alt | escape }}" muted loop playsinline preload="none" controls></video></div>
+      {% endfor %}
+    </div>
+    {% elsif row.kind == "wall" %}
+    <div class="pf-wall pf-wall-{{ row.columns }}{% if row.photos %} pf-wall-photos{% endif %}">
+      {% for image in row.images %}
+      {% assign thumb = pf.thumb_base | append: image.file %}{% if pf.thumb_ext and pf.thumb_ext != "" %}{% assign thumb = thumb | replace: ".jpg", pf.thumb_ext | replace: ".png", pf.thumb_ext %}{% endif %}
+      <a href="{{ pf.image_base | append: image.file }}" data-view><img src="{{ thumb }}" alt="{{ image.alt | escape }}" loading="lazy" onerror="this.onerror=null;this.src=this.parentNode.href"></a>
+      {% endfor %}
+    </div>
+    {% elsif row.kind == "pages" %}
+    <div class="pf-pages">
+      {% for image in row.images %}
+      {% assign thumb = pf.thumb_base | append: image.file %}{% if pf.thumb_ext and pf.thumb_ext != "" %}{% assign thumb = thumb | replace: ".jpg", pf.thumb_ext | replace: ".png", pf.thumb_ext %}{% endif %}
+      <a href="{{ pf.image_base | append: image.file }}" data-view><img src="{{ thumb }}" alt="{{ image.alt | escape }}" loading="lazy" onerror="this.onerror=null;this.src=this.parentNode.href"></a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="pf-row">
+      {% for image in row.images %}
+      {% assign src = pf.image_base | append: image.file %}
+      {% if image.url %}{% assign src = image.url %}{% assign thumb = image.url %}{% else %}{% assign thumb = pf.thumb_base | append: image.file %}{% if pf.thumb_ext and pf.thumb_ext != "" %}{% assign thumb = thumb | replace: ".jpg", pf.thumb_ext | replace: ".png", pf.thumb_ext %}{% endif %}{% endif %}
+      <a href="{{ src }}" data-view style="--r: {{ image.ratio }}"><img src="{{ thumb }}" alt="{{ image.alt | escape }}" loading="lazy" onerror="this.onerror=null;this.src=this.parentNode.href"></a>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endfor %}
+  </section>
+  {% endfor %}
+
+  <section class="pf-wrap pf-project" id="photography">
+    <div class="pf-head">
+      <h2>{{ pf.photography.title }}</h2>
+      <p>{{ pf.photography.summary }}</p>
+    </div>
+    {% if pf.photography.lead %}<a class="pf-lead" href="{{ pf.photography.lead.link | relative_url }}"><img src="{{ pf.photography.lead.src }}" alt="{{ pf.photography.lead.alt | escape }}" loading="lazy"></a>{% endif %}
+    <div class="pf-photos">
+      {% for photo in pf.photography.photos %}
+      <a href="{{ photo.link | relative_url }}"><img src="{{ photo.src }}" alt="{{ photo.alt | escape }}" loading="lazy"><span>{{ photo.label }}</span></a>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if pf.video %}
+  <section class="pf-wrap pf-project" id="video">
+    <div class="pf-head">
+      <h2>{{ pf.video.title }}</h2>
+      <p>{{ pf.video.summary }}</p>
+    </div>
+    <div class="pf-films">
+      {% for film in pf.video.films %}
+      <figure class="pf-film">
+        <a class="pf-yt" href="https://www.youtube.com/watch?v={{ film.id }}" data-yt="{{ film.id }}" data-title="{{ film.title | escape }}" target="_blank" rel="noopener" aria-label="{{ film.alt | escape }}">
+          <img src="{% if film.thumb %}{{ pf.thumb_base | append: film.thumb }}{% else %}https://i.ytimg.com/vi_webp/{{ film.id }}/maxresdefault.webp{% endif %}" alt="" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          <span class="pf-play" aria-hidden="true"></span>
+        </a>
+        <figcaption>{{ film.title }}{% if film.meta %}<span>{{ film.meta }}</span>{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    {% if pf.video.more %}{% assign more_link = pf.video.more.link %}<p class="pf-more"><a href="{% if more_link contains '://' %}{{ more_link }}{% else %}{{ more_link | relative_url }}{% endif %}"{% if more_link contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ pf.video.more.text }}</a></p>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if pf.seen_in %}
+  <section class="pf-wrap pf-project" id="as-seen-in">
+    <div class="pf-head">
+      <h2>{{ pf.seen_in.title }}</h2>
+      <p>{{ pf.seen_in.summary }}</p>
+    </div>
+    <ul class="pf-seen">
+      {% for item in pf.seen_in.featured %}
+      <li>{% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.name }}</a>{% else %}{{ item }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    <ul class="pf-seen-more">
+      {% for item in pf.seen_in.more %}
+      <li>{% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.name }}</a>{% else %}{{ item }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if pf.clients %}
+  <section class="pf-wrap pf-project" id="clients">
+    <div class="pf-head">
+      <h2>{{ pf.clients.title }}</h2>
+      <p>{{ pf.clients.summary }}</p>
+    </div>
+    <ul class="pf-clients">
+      {% for client in pf.clients.names %}
+      <li>{% if client.url %}<a href="{{ client.url }}" target="_blank" rel="noopener">{{ client.name }}</a>{% else %}{{ client.name }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if pf.consulting %}
+  <section class="pf-wrap pf-project" id="consulting">
+    <div class="pf-head">
+      <h2>{{ pf.consulting.title }}</h2>
+      <p>{{ pf.consulting.summary }}</p>
+    </div>
+    <div class="pf-offers">
+      {% for group in pf.consulting.groups %}
+      <div>
+        <h3>{{ group.title }}</h3>
+        {% for item in group.items %}
+        <h4>{{ item.name }}</h4>
+        <p>{{ item.text }}</p>
+        {% endfor %}
+        {% if group.note %}<p class="pf-note">{{ group.note }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% if pf.consulting.closing %}<p>{{ pf.consulting.closing }}</p>{% endif %}
+    <p><a class="pf-button" href="mailto:{{ pf.page.email }}?subject=Consulting">{{ pf.consulting.button }}</a></p>
+  </section>
+  {% endif %}
+
+  <section class="pf-wrap pf-project" id="career">
+    <div class="pf-head">
+      <h2>{{ pf.career.title }}</h2>
+    </div>
+    <div class="pf-career">
+      <div class="pf-story">
+        {% for para in pf.career.story %}
+        <p>{{ para }}</p>
+        {% endfor %}
+      </div>
+      <ol class="pf-timeline">
+        {% for job in pf.career.timeline %}
+        <li><span class="pf-when">{{ job.when }}</span><strong>{{ job.role }}</strong>{% if job.org and job.org != "" %}<span>{{ job.org }}</span>{% endif %}</li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div class="pf-skills">
+      {% for skill in pf.skills %}
+      <div><h3>{{ skill.group }}</h3><p>{{ skill.items }}</p></div>
+      {% endfor %}
+    </div>
+    <div class="pf-education">
+      <h3>Education and certificates</h3>
+      {% for item in pf.education %}<p>{{ item }}</p>{% endfor %}
+    </div>
+  </section>
+
+  <div class="pf-wrap pf-closing">
+    <h2>{{ pf.closing.title }}</h2>
+    <p><a class="pf-button" href="mailto:{{ pf.page.email }}">{{ pf.page.email }}</a></p>
+    <p>{{ pf.page.phone }}</p>
+    <p class="pf-about">{{ pf.page.about }}</p>
+  </div>
+
+  </div>
+  </div>
+
+  <dialog class="pf-viewer" aria-label="Full piece">
+    <button type="button" class="pf-close">Close</button>
+    <img alt="">
+  </dialog>
+</div>
+<script src="{{ '/portfolio/portfolio.js' | relative_url }}" defer></script>

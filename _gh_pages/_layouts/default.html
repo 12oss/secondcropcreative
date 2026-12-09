@@ -5,10 +5,7 @@ layout: compress
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	{% seo %}
-<!--	<title>{{ page.title }}</title>
-	{% if page.description %}
-	<meta name="description" content="{{ page.description }}">{% endif %} -->
+	{% include seo-head.html %}
 	{% include header.html %}
 	
 	<style>
@@ -21,19 +18,19 @@ layout: compress
 		url('{{ site.baseurl }}/dist/css/fonts/fontawesome-webfont.ttf') format('truetype'),
 		url('{{ site.baseurl }}/dist/css/fonts/fontawesome-webfont.svg') format('svg');
 		font-weight: normal;
-		font-style: normal
-		font-display: swap;   /* <- add this */
+		font-style: normal;
+		font-display: swap;
 	}
 	/* GLOBAL CRITICAL CSS*/
 	{% include critical.min.css %}
 	/*END GLOBAL CRITICAL CSS*/
 	</style>
 	{% include hotjar.html %}
-	<link rel="canonical" href="{{ page.url | absolute_url }}">
 
 </head>
 
 <body class="site">
+  <a class="skip-link" href="#main" onclick="document.getElementById('main').focus()">Skip to content</a>
 	<!-- FB LEAD-->
 	<script>
 		fbq('track', 'Lead');
@@ -43,7 +40,7 @@ layout: compress
 		{% include navigation.html %}
 	</header>
 	
-	<main class="site-content">
+	<main class="site-content" id="main" tabindex="-1">
 		<div id="content" class="container-fluid">
 			{{ content }}
 		</div>

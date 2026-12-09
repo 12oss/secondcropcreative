@@ -1,0 +1,32 @@
+# Word-for-word excerpts from your Google reviews. "…" marks where a sentence was picked up mid-way.
+# pages: which pages show the quote (home, sports, portraits, drone)
+google_url: "https://www.google.com/maps?cid=943563298499245048"
+summary: "Rated 5.0 on Google from more than 100 reviews"
+quotes:
+  - name: "Todd K."
+    pages: [home]
+    quote: "Our organization has hired Ross every year for the past three years to photograph our event."
+  - name: "Nicole Z."
+    pages: [home, sports]
+    quote: "He’s done multiple sports teams at our school and the pictures always exceed expectations."
+  - name: "Erin S."
+    pages: [home, portraits]
+    quote: "The time he spent with our son on his senior photos was so enjoyable and he really pulled out his personality in the photos."
+  - name: "Tad W."
+    pages: [home, sports]
+    quote: "Our youth team invited Ross to one of our tournaments last year and his work delivered great pictures for our players and families to enjoy."
+  - name: "Sara L."
+    pages: [home, sports]
+    quote: "Truly remarkable action/game day pics! Uncanny ability to show players personality in his pictures."
+  - name: "Janene V."
+    pages: [portraits]
+    quote: "Ross did an AMAZING JOB on our son's senior photos!!"
+  - name: "Brandi J."
+    pages: [portraits]
+    quote: "…his turn around time with getting us proofs of the pics was incredibly fast!!"
+  - name: "Megan F."
+    pages: [home, drone]
+    quote: "We've also dedicated 2 entire walls in our house (12 large frames) to Ross' aerial photography—the shots we have up so far are STUNNING!"
+  - name: "Chris S."
+    pages: [drone]
+    quote: "His sports photography, aerial landscapes, and colorful photography in general are just incredible."

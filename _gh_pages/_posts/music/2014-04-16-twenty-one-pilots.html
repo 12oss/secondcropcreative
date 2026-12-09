@@ -41,7 +41,7 @@ gallery_base: /music/images/2014/20140416-21-pilots/
 		z-index: -1;
 		opacity: 0.8;
 		/*1600x640 bg img for desktop*/
-		background-image: url('{{ site.cdn_url }}{{ page.image }}');
+		background-image: url('{{ site.cdn_url }}/cdn-cgi/image/width=1920,quality=82,format=auto{{ page.image }}');
 		background-repeat: no-repeat;
 		background-position: 50% 50%;
 		-ms-background-size: cover;
@@ -57,7 +57,7 @@ gallery_base: /music/images/2014/20140416-21-pilots/
 	/*Small Images for Mobile*/
 	/*500x500 for mobile bg*/
 	#blog-hero {
-		background-image: url('{{ site.cdn_url }}{{ page.image }}');
+		background-image: url('{{ site.cdn_url }}/cdn-cgi/image/width=900,quality=82,format=auto{{ page.image }}');
 		background-position: center;
 	}
 }

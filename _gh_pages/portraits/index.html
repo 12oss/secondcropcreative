@@ -1,8 +1,9 @@
 ---
 layout: default
-title: Second Crop Creative | Your Gateway to Professional Portrait Photography in Wisconsin
-description: Second Crop Creative offers high-quality portrait photography that captures your personality & style. Book a session today and let us bring your vision to life!
-image: /assets/css/images/fb-sports-share-icon.png
+title: "Wisconsin Senior & Athlete Portraits"
+description: "Senior portraits, athlete portraits and headshots in Monroe, New Glarus and southern Wisconsin by Ross Harried. Relaxed sessions that look like you."
+image: /portraits/images/2026/20260926-carli/20260926-carli-076.jpg
+seo_title: "Wisconsin Senior & Athlete Portraits | Second Crop Creative"
 ---
 
 <style>
@@ -99,21 +100,28 @@ image: /assets/css/images/fb-sports-share-icon.png
   padding: 0 10% 10px;
   line-height: 24px;
   color: white;
+    font-weight: 600;
+    text-transform: none;
+    margin: 15px 0;
 }
+
+.portrait-intro { max-width: 640px; margin: 0 auto 14px; padding: 0 12px; font-size: 16px; }
+.portrait-about { max-width: 720px; margin: 0 auto; padding: 30px 20px 10px; text-align: left; font-size: 16px; line-height: 1.6; }
+.portrait-about h2 { text-transform: none; }
 .post-excerpt {
     font-size: 1.2rem;
     padding: 0 10% 15px;
     color: #fff;
 }
 
-.post-img h2,
+.post-img h3,
 .post-img p {
     transform: scale(1.5);
     transition: .4s all ease;
     text-shadow: 0 0 30px #fff, 0 0 20px #fff, 0 0 10px #fff;
 }
 
-.post-img:hover h2,
+.post-img:hover h3,
 .post-img:hover p {
     transform: scale(1);
     text-shadow: none;
@@ -144,13 +152,31 @@ h1.jumbo-font {
 }
 </style>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://secondcropcreative.com/portraits/#service",
+  "name": "Senior and athlete portrait photography",
+  "serviceType": "Portrait photography",
+  "provider": { "@id": "https://secondcropcreative.com/#business" },
+  "areaServed": [
+    { "@type": "City", "name": "Monroe, Wisconsin" },
+    { "@type": "City", "name": "New Glarus, Wisconsin" },
+    { "@type": "City", "name": "Brodhead, Wisconsin" },
+    { "@type": "City", "name": "Edgerton, Wisconsin" },
+    { "@type": "AdministrativeArea", "name": "Green County, Wisconsin" }
+  ],
+  "url": "https://secondcropcreative.com/portraits/"
+}
+</script>
+
 <div class="creative-content">
   <div class="clearfix" style="padding: 15px;"></div>
   <div class="col-xs-12 txt-center">
-    <h1 class="jumbo-font" style="margin-bottom:0;">Second Crop Portraits</h1>
-    <h2 style="margin:0 0 35px;">
-      <small style="letter-spacing:.4px;">Professional portrait photography that tells your unique story.</small>
-    </h2>
+    <h1 class="jumbo-font" style="margin-bottom:8px;">Wisconsin Senior &amp; Athlete Portraits</h1>
+    <p class="portrait-intro">Professional portrait photography that tells your story, based in Monroe and serving southern Wisconsin.</p>
+    <p class="portrait-intro"><a class="btn btn-primary" href="{{ site.baseurl }}/contact/">Book a session</a></p>
   </div>
 
   <div class="row">
@@ -183,11 +209,11 @@ h1.jumbo-font {
                   src="{{ cf_prefix }}/width={{ fallback_w }},quality=85,format=auto{{ path_only }}"
                   srcset="{{ srcset | strip }}"
                   sizes="(min-width:1080px) 25vw, (min-width:768px) 33vw, 100vw"
-                  alt="{{ post.title | escape }}"
+                  alt="{{ post.title | escape_once }} senior portrait"
                   {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
                   decoding="async">
                 <div class="overlay">
-                  <h2 class="post-title proxima-nova-bold">{{ post.title }}</h2>
+                  <h3 class="post-title proxima-nova-bold">{{ post.title }}</h3>
                   <p class="post-excerpt proxima-nova-reg">
                     <i class="fa fa-calendar" aria-hidden="true"></i>{{ post.date | date: "%b %-d, %Y" }}
                   </p>
@@ -199,5 +225,16 @@ h1.jumbo-font {
         </div>
       </section>
     </div>
+  </div>
+
+  {% include reviews.html page="portraits" %}
+
+  <div class="portrait-about">
+    <h2>Senior portraits in Monroe and southern Wisconsin</h2>
+    <p>Senior photos should look like you, not stiff or staged. My goal is a relaxed, comfortable session so your real personality shows, backed by a fine art degree and nearly 20 years behind the camera.</p>
+    <p>I photograph seniors in Monroe, New Glarus, Brodhead, Edgerton and the surrounding area: at school, on the family farm, in a park or wherever feels like you. Bring your jersey, your instrument or your dog.</p>
+    <h2>Athlete portraits and headshots</h2>
+    <p>I also shoot athlete portraits, team media days and professional headshots. See my <a href="{{ site.baseurl }}/sports/">Wisconsin sports photography</a> for how I work with athletes.</p>
+    <p><a href="{{ site.baseurl }}/contact/">Send a message about a session</a> or call 608.492.0235.</p>
   </div>
 </div>

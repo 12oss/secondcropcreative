@@ -1,0 +1,143 @@
+{%- comment -%}
+  Title, description and share image for every page.
+  Front matter: seo_title sets the full <title>; noindex: true keeps a page out of search.
+  Gallery posts get a title and description built from their own tags, date and captions,
+  so a new gallery needs nothing extra. A description in front matter always wins.
+{%- endcomment -%}
+{%- assign meta_title = page.seo_title -%}
+{%- assign meta_desc = page.description -%}
+{%- assign title_low = page.title | downcase -%}
+{%- assign shot_on = page.date | date: "%B %-d, %Y" -%}
+{%- assign shot_month = page.date | date: "%b %Y" -%}
+
+{%- if page.type == 'sports' -%}
+  {%- assign sport = '' -%}
+  {%- assign sport_names = 'football,basketball,volleyball,baseball,softball,soccer,hockey,golf,gymnastics,wrestling,track,tractor pull,demolition derby,motocross' | split: ',' -%}
+  {%- for name in sport_names -%}
+    {%- for tag in page.tags -%}
+      {%- assign tag_low = tag | downcase -%}
+      {%- if sport == '' and tag_low contains name -%}{%- assign sport = name -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if sport == '' and title_low contains name -%}{%- assign sport = name -%}{%- endif -%}
+    {%- if sport == '' and page.url contains name -%}{%- assign sport = name -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign sport_label = sport -%}
+  {%- if sport == 'track' -%}{%- assign sport_label = 'track and field' -%}{%- endif -%}
+
+  {%- assign venue = '' -%}
+  {%- assign venue_words = 'Stadium,Center,Field,Fair,Park,TPC,Arena,Pavilion,School,Complex,Course,Coliseum,Raceway,Speedway,Fieldhouse' | split: ',' -%}
+  {%- for photo in page['gallery-images'] limit: 8 -%}
+    {%- assign parts = photo.caption | split: ' at ' -%}
+    {%- if venue == '' and parts.size > 1 -%}
+      {%- assign tail = parts | last | split: ' on ' | first | split: ' during ' | first | split: ' as ' | first | split: '. ' | first | split: ' Mandatory' | first | replace: ', USA', '' | strip -%}
+      {%- assign last_char = tail | slice: -1, 1 -%}
+      {%- if last_char == '.' or last_char == ',' -%}{%- assign keep = tail.size | minus: 1 -%}{%- assign tail = tail | slice: 0, keep -%}{%- endif -%}
+      {%- if tail.size < 80 -%}
+        {%- for word in venue_words -%}
+          {%- if tail contains word -%}{%- assign venue = tail -%}{%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- assign subject = page.title -%}
+  {%- if sport != '' -%}{%- unless title_low contains sport -%}{%- assign subject = page.title | append: ' ' | append: sport_label -%}{%- endunless -%}{%- endif -%}
+
+  {%- if meta_desc == nil or meta_desc == '' -%}
+    {%- assign meta_desc = 'Photos: ' | append: subject -%}
+    {%- if venue != '' -%}{%- assign meta_desc = meta_desc | append: ' at ' | append: venue -%}{%- endif -%}
+    {%- assign meta_desc = meta_desc | append: ', ' | append: shot_on -%}
+    {%- if venue contains 'Wisconsin' -%}
+      {%- assign meta_desc = meta_desc | append: '. By sports photographer Ross Harried.' -%}
+    {%- else -%}
+      {%- assign meta_desc = meta_desc | append: '. Wisconsin sports photography by Ross Harried.' -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if meta_title == nil -%}
+    {%- assign sport_title = sport_label | capitalize -%}
+    {%- assign meta_title = page.title -%}
+    {%- if sport != '' -%}{%- unless title_low contains sport -%}{%- assign meta_title = page.title | append: ' ' | append: sport_title -%}{%- endunless -%}{%- endif -%}
+    {%- unless title_low contains 'photo' -%}{%- assign meta_title = meta_title | append: ' Photos' -%}{%- endunless -%}
+    {%- assign meta_title = meta_title | append: ', ' | append: shot_month -%}
+    {%- if meta_title.size < 47 -%}{%- assign meta_title = meta_title | append: ' | Second Crop' -%}{%- endif -%}
+  {%- endif -%}
+
+{%- elsif page.type == 'portraits' -%}
+  {%- assign town = '' -%}
+  {%- assign towns = 'New Glarus,Brodhead,Edgerton,Monticello,Brooklyn,Beloit,Albany,Juda,Argyle,Darlington,Belleville,Verona,Madison,Monroe' | split: ',' -%}
+  {%- for photo in page['gallery-images'] limit: 4 -%}
+    {%- for name in towns -%}
+      {%- assign in_town = ' in ' | append: name -%}
+      {%- assign town_wi = name | append: ', W' -%}
+      {%- if town == '' -%}{%- if photo.caption contains in_town or photo.caption contains town_wi -%}{%- assign town = name -%}{%- endif -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- if meta_desc == nil or meta_desc == '' -%}
+    {%- assign meta_desc = page.title | append: ': senior portraits' -%}
+    {%- if town != '' -%}{%- assign meta_desc = meta_desc | append: ' in ' | append: town | append: ', Wisconsin' -%}{%- endif -%}
+    {%- assign meta_desc = meta_desc | append: ', ' | append: shot_on | append: '. By senior portrait photographer Ross Harried.' -%}
+  {%- endif -%}
+  {%- if meta_title == nil -%}
+    {%- assign meta_title = page.title | append: ' Senior Portraits' -%}
+    {%- if town != '' -%}{%- assign meta_title = meta_title | append: ' | ' | append: town | append: ', WI' -%}{%- endif -%}
+  {%- endif -%}
+
+{%- elsif page.type == 'music' -%}
+  {%- if meta_desc == nil or meta_desc == '' -%}
+    {%- assign meta_desc = page.title | append: ': concert photos by Ross Harried, ' | append: shot_on | append: '.' -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- if paginator.page > 1 -%}
+  {%- assign meta_title = 'Photography Blog, page ' | append: paginator.page | append: ' | Second Crop' -%}
+{%- endif -%}
+{%- if meta_title == nil -%}
+  {%- if page.title -%}
+    {%- assign meta_title = page.title -%}
+    {%- unless page.title contains 'Second Crop' -%}
+      {%- assign longer = page.title | append: ' | Second Crop Creative' -%}
+      {%- assign shorter = page.title | append: ' | Second Crop' -%}
+      {%- if longer.size < 63 -%}{%- assign meta_title = longer -%}{%- elsif shorter.size < 63 -%}{%- assign meta_title = shorter -%}{%- endif -%}
+    {%- endunless -%}
+  {%- else -%}
+    {%- assign meta_title = site.title -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- capture seo_tags -%}{% seo title=false %}{%- endcapture -%}
+
+{%- if meta_desc and meta_desc != page.description -%}
+  {%- assign pieces = seo_tags | split: '<meta name="description" content="' -%}
+  {%- if pieces.size > 1 -%}
+    {%- assign old_desc = pieces[1] | split: '"' | first -%}
+    {%- if old_desc and old_desc != '' -%}
+      {%- assign new_desc = meta_desc | escape_once -%}
+      {%- assign seo_tags = seo_tags | replace: old_desc, new_desc -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- comment -%} Photos live on the image CDN, so share images must point there. {%- endcomment -%}
+{%- if page.image -%}
+  {%- assign rooted = page.image -%}
+  {%- assign first_char = page.image | slice: 0, 1 -%}
+  {%- if first_char != '/' -%}{%- assign rooted = '/' | append: page.image -%}{%- endif -%}
+  {%- assign seg = rooted | split: '/' -%}
+  {%- assign on_cdn = false -%}
+  {%- if seg[1] == 'images' -%}{%- assign on_cdn = true -%}{%- endif -%}
+  {%- if seg[1] == 'sports' or seg[1] == 'portraits' or seg[1] == 'music' or seg[1] == 'drone' -%}
+    {%- if seg[2] == 'images' -%}{%- assign on_cdn = true -%}{%- endif -%}
+  {%- endif -%}
+  {%- if seg[1] == 'blog' and seg[2] != 'images' -%}{%- assign on_cdn = true -%}{%- endif -%}
+  {%- if on_cdn -%}
+    {%- assign local_url = page.image | uri_escape | absolute_url -%}
+    {%- assign cdn_path = rooted | uri_escape -%}
+    {%- assign share_url = 'https://cdn.secondcropcreative.com/cdn-cgi/image/width=1200,quality=85,format=jpeg' | append: cdn_path -%}
+    {%- assign seo_tags = seo_tags | replace: local_url, share_url -%}
+  {%- endif -%}
+{%- endif -%}
+<title>{{ meta_title | escape_once }}</title>
+{{ seo_tags }}
+{% unless page.image %}<meta property="og:image" content="https://cdn.secondcropcreative.com/cdn-cgi/image/width=1200,quality=85,format=jpeg/sports/images/2026/20261127-wisconsin-minnesota/20261127-wisc-mn-6792.jpg">{% endunless %}
+{% if page.noindex or page.url contains '/tags/' %}<meta name="robots" content="noindex, follow">{% endif %}

@@ -1,32 +1,41 @@
 ---
 layout: default
-title: Wisconsin Freelance Sports Photographer – Second Crop Creative
-description: Wisconsin freelance sports photographer offering wire service coverage, athlete portraits, and FAA-certified drone work. Published in ESPN, NYT & more.
-image: /assets/css/images/fb-share-icon.png
+title: "Wisconsin Sports Photographer"
+description: "Wisconsin sports photographer Ross Harried: regular Badgers coverage, high school sports and the occasional Packers or Brewers game. Portraits and drone too."
+image: /sports/images/2026/20261127-wisconsin-minnesota/20261127-wisc-mn-6792.jpg
+seo_title: "Wisconsin Sports Photographer | Ross Harried, Second Crop"
 ---
 {% assign cf_prefix = "https://cdn.secondcropcreative.com/cdn-cgi/image" %}
 {% comment %}
   Paths for hero/background images (desktop & mobile)
 {% endcomment %}
-{% assign hero1_d = "/images/hero-20250903-1.jpg" %}
-{% assign hero1_m = "/images/hero-500-20250903-1.jpg" %}
+{% assign hero1_d = "/sports/images/2026/20261127-wisconsin-minnesota/20261127-wisc-mn-6792.jpg" %}
 {% assign photo1_d = "/images/hero-20250903-4.jpg" %}
 {% assign photo1_m = "/images/hero-500-20250903-4.jpg" %}
 {% assign photo2_d = "/images/hero-20250903-6.jpg" %}
 {% assign photo2_m = "/images/hero-500-20250903-6.jpg" %}
 
 <!-- in the homepage only -->
-<link rel="preload" as="image" href="https://cdn.secondcropcreative.com/cdn-cgi/image/width=1920,quality=85,format=auto/images/hero-20250903-1.jpg" imagesrcset="
-        https://cdn.secondcropcreative.com/cdn-cgi/image/width=640,quality=85,format=auto/images/hero-500-20250903-1.jpg 640w,
-        https://cdn.secondcropcreative.com/cdn-cgi/image/width=1280,quality=85,format=auto/images/hero-20250903-1.jpg 1280w,
-        https://cdn.secondcropcreative.com/cdn-cgi/image/width=1920,quality=85,format=auto/images/hero-20250903-1.jpg 1920w" imagesizes="(max-width:767px) 100vw, 100vw" media="(min-width:768px)">
-<link rel="preload" as="image" href="https://cdn.secondcropcreative.com/cdn-cgi/image/width=640,quality=85,format=auto/images/hero-500-20250903-1.jpg" media="(max-width:767px)">
+<link rel="preload" as="image" href="{{ cf_prefix }}/width=2200,quality=85,format=auto{{ hero1_d }}" media="(min-width:768px)">
+<link rel="preload" as="image" href="{{ cf_prefix }}/width=900,height=1600,fit=cover,gravity=0.53x0.5,quality=82,format=auto{{ hero1_d }}" media="(max-width:767px)">
 <style>
+    .creative-content h2.h1.txt-inherit { text-transform: none; }
+    .creative-content h2.h1.proxima-nova-light { font-weight: 100; }
+    .hp-recent { padding: 40px 15px 35px; text-align: center; }
+    .hp-recent h2 { margin: 0 0 25px; }
+    .hp-recent-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; max-width: 1200px; margin: 0 auto 22px; text-align: left; }
+    .hp-recent-grid a { display: block; color: #fff; text-decoration: none; }
+    .hp-recent-grid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+    .hp-recent-title { display: block; padding-top: 8px; font-size: 15px; line-height: 1.3; }
+    .hp-recent-date { display: block; font-size: 13px; color: #aaa; }
+    @media (max-width: 899px) { .hp-recent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+    #hp-hero .btn { margin: 0 6px 8px 0; }
+
     /* Desktop backgrounds (bigger widths) */
     @media (min-width: 768px) {
         #hp-hero {
             background-image: url('{{ cf_prefix }}/width=2200,quality=85,format=auto{{ hero1_d }}');
-            background-position: center;
+            background-position: center 22%;
         }
         #hp-photo1 {
             background-image: url('{{ cf_prefix }}/width=2200,quality=85,format=auto{{ photo1_d }}');
@@ -41,7 +50,7 @@ image: /assets/css/images/fb-share-icon.png
     /* Mobile backgrounds (smaller widths) */
     @media (max-width: 767px) {
         #hp-hero {
-            background-image: url('{{ cf_prefix }}/width=900,quality=85,format=auto{{ hero1_m }}');
+            background-image: url('{{ cf_prefix }}/width=900,height=1600,fit=cover,gravity=0.53x0.5,quality=82,format=auto{{ hero1_d }}');
             background-position: center;
         }
         #hp-photo1 {
@@ -65,13 +74,11 @@ image: /assets/css/images/fb-share-icon.png
                 <!-- Need this div so that the content gets centered-->
                 <div class="row vertical-align-all">
                     <div class="col-xs-12">
-                        <h1 class="txt-inherit">Your Go-To Destination for Sports, Portrait, &amp; Drone Photography</h1>
-                        <p class="proxima-nova-reg">Welcome to Second Crop Creative — your go-to source for sports photography, senior and athlete portraits, and professional drone services in Wisconsin.</p>
-                        <!--<p>
-                            I pride myself on combining a journalist’s instinct for capturing moments with an artist’s eye for composition. From local high school games to NCAA athletics and major sporting events, I provide freelance sports coverage that has reached national audiences. Off the field, I create portraits that feel natural, not staged — and with FAA Part 107 certification, I add cinematic aerial perspectives to events, landscapes, and branding projects.</p>-->
-                        <p>
-                            Based in Monroe, WI, I serve clients across Madison, Milwaukee, Green Bay, Chicago, and beyond. If you need impactful visuals, fast delivery, and professional storytelling, you’re in the right place.</p>
-                        <a href="{{ site.baseurl }}/sports" class="btn btn-transparent" type="button">View Sportfolio</a>
+                        <h1 class="txt-inherit">Wisconsin Sports Photographer</h1>
+                        <p class="proxima-nova-reg">I’m Ross Harried, a freelance photographer in Monroe. I cover the Wisconsin Badgers regularly, shoot high school sports around southern Wisconsin and get called in for the occasional Packers or Brewers game.</p>
+                        <p>Senior portraits and drone work, too.</p>
+                        <a href="{{ site.baseurl }}/sports/" class="btn btn-transparent">View sports photography</a>
+                        <a href="{{ site.baseurl }}/contact/" class="btn btn-transparent">Book game coverage</a>
                         <!--<p><i style="" class="fa fa-angle-double-down fa-3x"></i></p>-->
                     </div>
                 </div>
@@ -79,20 +86,35 @@ image: /assets/css/images/fb-share-icon.png
         </div>
     </section>
     <!-- end intro-->
+    <!-- begin LATEST GAMES-->
+    <section class="row bg-inverse hp-recent">
+        <h2 class="h1 txt-inherit proxima-nova-light">Latest Wisconsin game coverage</h2>
+        <div class="hp-recent-grid">
+            {% assign latest = site.posts | where: "type", "sports" %}
+            {% for post in latest limit: 8 %}
+            <a href="{{ post.url | relative_url }}">
+                <img src="{{ cf_prefix }}/width=600,quality=82,format=auto{{ post.image }}" width="600" height="400" loading="lazy" decoding="async" alt="{{ post.title | escape_once }}">
+                <span class="hp-recent-title">{{ post.title }}</span>
+                <span class="hp-recent-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+            </a>
+            {% endfor %}
+        </div>
+        <p><a href="{{ site.baseurl }}/sports/" class="btn btn-transparent">All Wisconsin sports photography</a></p>
+    </section>
+    <!-- end LATEST GAMES-->
     <!-- begin LEADIN-->
     <section class="row copy-container-left bg-inverse dark-boxshadow">
         <div class="clear" style="padding:30px;"></div>
         <div class="max-850">
             <div class="row">
                 <div class="col-xs-12" style="text-align: left;">
-                    <h1 class="txt-inherit proxima-nova-light">Sports Photography &amp; Coverage Across Wisconsin</h1>
-                    <p>At Second Crop Creative, I'm more than just a photographer; I'm an artist with a Bachelor of Fine Arts who is constantly pushing the boundaries of the craft. Based in Monroe, Wisconsin, I specialize in sports photography, athlete portraits, and professional drone services that capture energy, emotion, and perspective.</p>
-                    <p>
-                        My work has been published worldwide by outlets including <a href="https://www.newsweek.com/photographer-captures-stray-cat-baffles-internet-viral-1774111" target="_blank">Newsweek</a>, <a href="https://www.foxsports.com/stories/college-football/college-football-coaches-who-won-offseason-teams-poised-rise-2025" target="_blank">Fox Sports</a>, <a href="https://www.nytimes.com/athletic/6162166/2025/02/28/wisconsin-football-recruiting-spring-practice-ncaa-tournament/" target="_blank">The New York Times</a>, <a href="https://www.linkedin.com/posts/rossharried_sportsphotography-bigtenbasketball-bigtenchampionship-activity-7307432595145773056-aO_3/" target="_blank">CBS Sports</a>, <a href="https://www.forbes.com/sites/jamiecartereurope/2024/09/17/in-photos-harvest-supermoon-lunar-eclipse-sets-up-a-ring-of-fire/?ctpv=searchpage" target="_blank">Forbes</a>, and <a href="https://www.washingtonpost.com/weather/2024/10/30/tornado-plains-oklahoma-kansas-texas-missouri/" target="_blank">The Washington Post</a>, as well as by brands like <a href="https://www.paniniamerica.net/" target="_blank">Panini America</a>. Whether it’s on deadline for a wire service, telling the story of competition under the Friday night lights, or creating portraits that feel as authentic as the people in them, I bring artistry, speed, and precision to every project.
-                    </p>
-                    <p>
-                        Sports may move fast, but so do I — delivering fast-turnaround editorial coverage that gets images where they need to be, when they need to be there.
-                    </p>
+                    <h2 class="h1 txt-inherit proxima-nova-light">Hire a Wisconsin sports photographer</h2>
+                    <p>My regular beat is the Wisconsin Badgers. I also shoot high school games and get called in for the occasional Packers or Brewers game. Based in Monroe, I am available for hire on assignment, freelance coverage, or ongoing partnerships for any sports-related project.</p>
+                    <p>Whether you need game-day action shots, athlete portraits, media day coverage, team branding content, or wire service submissions, I bring over 15 years of experience in photography and design to every assignment. My approach is fast, reliable, and professional—delivering images on deadline that capture the story and emotion behind every play.</p>
+                    <h3 class="txt-inherit proxima-nova-light">Sports I cover</h3>
+                    <p>If your team, publication, or organization needs a photographer for football, basketball, volleyball, baseball, softball, soccer, hockey, golf, gymnastics, track and field, or any other sport, I can provide complete coverage tailored to your needs. I’ve photographed LOVB volleyball, the American Family Insurance Championship and YMCA gymnastics nationals, and I shoot on deadline for wire services including ISI Photos, Imagn Images and NurPhoto.</p>
+                    <p>My work has been published worldwide by outlets including <a href="https://www.newsweek.com/photographer-captures-stray-cat-baffles-internet-viral-1774111" target="_blank">Newsweek</a>, <a href="https://www.foxsports.com/stories/college-football/college-football-coaches-who-won-offseason-teams-poised-rise-2025" target="_blank">Fox Sports</a>, <a href="https://www.nytimes.com/athletic/6162166/2025/02/28/wisconsin-football-recruiting-spring-practice-ncaa-tournament/" target="_blank">The New York Times</a>, <a href="https://www.linkedin.com/posts/rossharried_sportsphotography-bigtenbasketball-bigtenchampionship-activity-7307432595145773056-aO_3/" target="_blank">CBS Sports</a>, <a href="https://www.forbes.com/sites/jamiecartereurope/2024/09/17/in-photos-harvest-supermoon-lunar-eclipse-sets-up-a-ring-of-fire/?ctpv=searchpage" target="_blank">Forbes</a>, and <a href="https://www.washingtonpost.com/weather/2024/10/30/tornado-plains-oklahoma-kansas-texas-missouri/" target="_blank">The Washington Post</a>, as well as by brands like <a href="https://www.paniniamerica.net/" target="_blank">Panini America</a>.</p>
+                    <p><strong>Now booking assignments across Wisconsin and the Midwest.</strong> <a href="{{ site.baseurl }}/contact/">Contact me about your next game or event</a>, or see where my work has appeared on my <a href="{{ site.baseurl }}/portfolio/#as-seen-in">portfolio</a>.</p>
                 </div>
                 
             </div>
@@ -101,7 +123,7 @@ image: /assets/css/images/fb-share-icon.png
         <div class="max-550">
             <div class="row">
                 <div class="col-xs-12 txt-center">
-                    <h1 class="txt-inherit proxima-nova-light">Work Featured In</h1>
+                    <h2 class="h1 txt-inherit proxima-nova-light">Work Featured In</h2>
                     <img src="{{ cf_prefix }}/width=1200,quality=85,format=auto/images/as-seen-in.png" alt="Second Crop Creative Featured Works in ESPN, Fox Sports, The Athletic, NBC Sports Network, CBS Sports, The New York Times, Barstool Sports, Yahoo! Sports, The Washington Post, Forbes, ABC News and many more.">
                 </div>
             </div>
@@ -109,6 +131,9 @@ image: /assets/css/images/fb-share-icon.png
         <div class="clear" style="padding:50px;"></div>
     </section>
     <!-- end LEADIN -->
+    <!-- begin REVIEWS-->
+    {% include reviews.html page="home" dark=true %}
+    <!-- end REVIEWS-->
    
     <!-- begin PHOTO-->
     <section>
@@ -118,9 +143,9 @@ image: /assets/css/images/fb-share-icon.png
                 <!-- Need this div so that the content gets centered-->
                 <div class="row vertical-align-all">
                     <div class="col-xs-12">
-                        <h1 class="txt-inherit">Portraits with Personality</h1>
-                        <p class="proxima-nova-reg">Whether it’s senior portraits, athlete profiles, or professional headshots, I create images that feel authentic — not stiff or staged. My goal is to make the process relaxed and comfortable so your real personality shines through. With a background in fine art and nearly two decades behind the camera, I deliver portraits that balance artistry with approachability.</p>
-                        <a href="{{ site.baseurl }}/portraits" class="btn btn-transparent" type="button">View All Portraits</a>
+                        <h2 class="h1 txt-inherit">Portraits with Personality</h2>
+                        <p class="proxima-nova-reg">Senior portraits, athlete portraits and headshots around Monroe and southern Wisconsin. I keep sessions relaxed, so the photos look like you and not like a stiff pose.</p>
+                        <a href="{{ site.baseurl }}/portraits" class="btn btn-transparent" type="button">View senior portraits</a>
                         <!--<p><i style="" class="fa fa-angle-double-down fa-3x"></i></p>-->
                     </div>
                 </div>
@@ -129,23 +154,7 @@ image: /assets/css/images/fb-share-icon.png
     </section>
     <!-- end PHOTO-->
      <div id="hp-learnmore" class="clear"></div>
-    <!-- begin LEADIN-->
-    <section class="row copy-container-left bg-inverse dark-boxshadow">
-        <div class="clear" style="padding:30px;"></div>
-        <div class="max-850">
-            <div class="row">
-                <div class="col-xs-12" style="text-align: left;">
-                    <h1 class="txt-inherit proxima-nova-light">Unleash the Power of Visual Storytelling</h1>
-                    <p>Photography is more than freezing a moment — it’s about connection, craft, and vision. At Second Crop Creative, I bring more than a camera to every assignment: I bring nearly 20 years of practice, a fine art foundation, and a gift for putting people at ease.</p>
-                    <p>
-                        The result? Sports coverage with emotional depth, portraits with personality, and drone imagery with artistry. Images that don’t just document, but resonate.
-                    </p>
-                </div>
-            </div>
-        </div>
-        <div class="clear" style="padding:35px;"></div>
-    </section>
-    <!-- end LEADIN -->
+    
     
     <!-- begin PHOTO-->
     <section>
@@ -155,10 +164,9 @@ image: /assets/css/images/fb-share-icon.png
                 <!-- Need this div so that the content gets centered-->
                 <div class="row vertical-align-all">
                     <div class="col-xs-12">
-                        <h1 class="txt-inherit">Aerial Perspectives with Impact</h1>
-                        <p class="proxima-nova-reg">As an FAA Part 107 certified drone operator, I help businesses and organizations elevate their storytelling with professional aerial photography. From branding campaigns and marketing visuals to community projects and landscapes, drone coverage provides a cinematic perspective that sets your visuals apart.</p>
-                        <p>Safe, creative, and impactful — my drone work is built to help brands stand out.</p>
-                         <a href="{{ site.baseurl }}/drone" class="btn btn-transparent" type="button">View Drone Work</a>
+                        <h2 class="h1 txt-inherit">Aerial Perspectives with Impact</h2>
+                        <p class="proxima-nova-reg">I’m an FAA Part 107 certified drone pilot. I shoot construction progress, farms, buildings, events and landscapes for businesses and organizations in southern Wisconsin.</p>
+                         <a href="{{ site.baseurl }}/drone" class="btn btn-transparent" type="button">View drone photography</a>
                         <!--<p><i style="" class="fa fa-angle-double-down fa-3x"></i></p>-->
                     </div>
                 </div>
@@ -172,15 +180,13 @@ image: /assets/css/images/fb-share-icon.png
         <div class="max-850">
             <div class="row">
                 <div class="col-xs-12" style="text-align: left;">
-                    <h1 class="txt-inherit proxima-nova-light">Experience the Second Crop Creative Difference</h1>
-                    <p>When you work with Second Crop Creative, you’re not hiring “just another photographer.” You’re working with someone who:
-                        <ul>
-                            <li>Knows how to put people at ease. I’m quick to break down walls and make anyone — athletes, families, or professionals — feel comfortable in front of the lens.</li>
-                            <li>Brings an artist’s eye. With a fine art background spanning design, painting, and art history, I approach every photo with composition and storytelling in mind.</li>
-                            <li>Has put in the work. With nearly 20 years of experience, I’ve refined my craft through study, practice, and countless assignments — not by chance.</li>
-                        </ul>
-                        That combination of artistry, professionalism, and people-first approach sets my work apart in sports coverage, portraits, and drone photography.
-                    </p>
+                    <h2 class="h1 txt-inherit proxima-nova-light">Why work with me</h2>
+                    <ul>
+                        <li>I put people at ease, whether you’re an athlete, a senior, a family or a business owner.</li>
+                        <li>I have a fine art degree from UW-Stout, so composition and light come first.</li>
+                        <li>I deliver quickly. On game day, that means on deadline.</li>
+                    </ul>
+                    <p><a href="{{ site.baseurl }}/contact/" class="btn btn-transparent">Book a shoot</a></p>
                 </div>
             </div>
         </div>

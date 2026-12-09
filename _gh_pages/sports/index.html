@@ -1,8 +1,9 @@
 ---
 layout: default
-title: Second Crop Sports | Your Gateway to Professional Sports Photography in Wisconsin
-description: Second Crop Sports is the Midwest's Beacon for sports photography.
-image: /assets/css/images/fb-sports-share-icon.png
+title: "Wisconsin Sports Photography"
+description: "Wisconsin sports photography by Ross Harried: Badgers, high school games, golf and volleyball, plus occasional Packers and Brewers work. Book game coverage."
+image: /sports/images/2026/20261127-wisconsin-minnesota/20261127-wisc-mn-6792.jpg
+seo_title: "Wisconsin Sports Photography | Game Photos by Ross Harried"
 ---
 <style>
 /* ==== SECOND CROP SPORTS GRID - 4 ACROSS, SQUARE, NO WHITE GAPS ==== */
@@ -91,7 +92,14 @@ image: /assets/css/images/fb-sports-share-icon.png
   padding: 0 10% 10px;
   line-height: 24px;
   color: white;
+  font-weight: 600;
+  text-transform: none;
+  margin: 15px 0;
 }
+
+.sports-intro { max-width: 640px; margin: 0 auto 14px; padding: 0 12px; font-size: 16px; }
+.sports-about { max-width: 720px; margin: 0 auto; padding: 0 20px; text-align: left; font-size: 16px; line-height: 1.6; }
+.sports-about h2 { text-transform: none; }
 
 .post-excerpt {
   font-size: 1.2rem;
@@ -99,14 +107,14 @@ image: /assets/css/images/fb-sports-share-icon.png
   color: white;
 }
 
-.post-img h2,
+.post-img h3,
 .post-img p {
   transform: scale(1.5);
   transition: 0.4s all ease;
   text-shadow: 0 0 30px white, 0 0 20px white, 0 0 10px white;
 }
 
-.post-img:hover h2,
+.post-img:hover h3,
 .post-img:hover p {
   transform: scale(1);
   text-shadow: none;
@@ -136,13 +144,40 @@ h1.jumbo-font {
 </style>
 
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://secondcropcreative.com/sports/#service",
+      "name": "Wisconsin sports photography",
+      "serviceType": "Sports photography",
+      "provider": { "@id": "https://secondcropcreative.com/#business" },
+      "areaServed": { "@type": "State", "name": "Wisconsin" },
+      "url": "https://secondcropcreative.com/sports/",
+      "description": "Freelance game, event, athlete portrait and media day photography across Wisconsin and the Midwest."
+    },
+    {
+      "@type": "ItemList",
+      "name": "Latest sports photo galleries",
+      "itemListElement": [
+        {%- assign newest = site.posts | where: "type", "sports" -%}
+        {%- for post in newest limit: 24 %}
+        { "@type": "ListItem", "position": {{ forloop.index }}, "name": {{ post.title | jsonify }}, "url": {{ post.url | absolute_url | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    }
+  ]
+}
+</script>
+
 <div class="creative-content">
   <div class="clearfix" style="padding: 15px;"></div>
   <div class="col-xs-12 txt-center">
-    <h1 class="jumbo-font" style=" margin-bottom: 0px;">Second Crop Sports</h1>
-    <h2 style=" margin-bottom: 35px; margin-top: 0px;">
-      <small style="letter-spacing: .4px;">Your Gateway to Professional Sports Photography in Wisconsin</small>
-    </h2>
+    <h1 class="jumbo-font" style="margin-bottom: 8px;">Wisconsin Sports Photography</h1>
+    <p class="sports-intro">I cover the Wisconsin Badgers regularly, plus high school games, golf and volleyball, with the occasional Packers or Brewers assignment.</p>
+    <p class="sports-intro"><a class="btn btn-primary" href="{{ site.baseurl }}/contact/">Book game coverage</a></p>
   </div>
 
   <div class="row">
@@ -171,11 +206,11 @@ h1.jumbo-font {
                     src="{{ cf_prefix }}/width={{ fallback_w }},quality=85,format=auto{{ image_path }}"
                     srcset="{{ srcset | strip }}"
                     sizes="(min-width:1080px) 25vw, (min-width:768px) 33vw, 100vw"
-                    alt="{{ post.title | escape }}"
+                    alt="{{ post.title | escape_once }}, {{ post.date | date: '%b %Y' }}"
                     {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
                     decoding="async">
                   <div class="overlay">
-                    <h2 class="post-title proxima-nova-bold">{{ post.title }}</h2>
+                    <h3 class="post-title proxima-nova-bold">{{ post.title }}</h3>
                     <p class="post-excerpt proxima-nova-reg">
                       <i class="fa fa-calendar" aria-hidden="true"></i>{{ post.date | date: "%b %-d, %Y" }}
                     </p>
@@ -192,10 +227,14 @@ h1.jumbo-font {
 
   <div class="clearfix" style="padding: 30px;"></div>
 
-  <div class="max-550 txt-left" style="line-height: 16px;">
-    <p><small>From the Friday night lights of high school football to the intensity of Division I athletics and professional sports, I cover it all. Based in Wisconsin, I am available for hire on assignment, freelance coverage, or ongoing partnerships for any sports-related project. My work has been published nationally through outlets like ESPN, Fox Sports, The Washington Post, and Getty Images.</small></p>
-    <p><small>Whether you need game-day action shots, athlete portraits, media day coverage, team branding content, or wire service submissions, I bring over 15 years of experience in photography and design to every assignment. My approach is fast, reliable, and professional—delivering images on deadline that capture the story and emotion behind every play.</small></p>
-    <p><small>If your team, publication, or organization needs a photographer for football, basketball, volleyball, baseball, hockey, golf, gymnastics, track and field, or any other sport, I can provide complete coverage tailored to your needs.</small></p>
-    <p><small>👉 Now booking assignments across Wisconsin and the Midwest. Contact me today to discuss your next game or event.</small></p>
+  {% include reviews.html page="sports" %}
+
+  <div class="sports-about">
+    <h2>Hire a Wisconsin sports photographer</h2>
+    <p>My regular beat is the Wisconsin Badgers. I also shoot high school games and get called in for the occasional Packers or Brewers game. Based in Monroe, I am available for hire on assignment, freelance coverage, or ongoing partnerships for any sports-related project. My work has been published nationally through outlets like ESPN, Fox Sports, The Washington Post, and Getty Images.</p>
+    <p>Whether you need game-day action shots, athlete portraits, media day coverage, team branding content, or wire service submissions, I bring over 15 years of experience in photography and design to every assignment. My approach is fast, reliable, and professional—delivering images on deadline that capture the story and emotion behind every play.</p>
+    <h2>Sports I cover</h2>
+    <p>If your team, publication, or organization needs a photographer for football, basketball, volleyball, baseball, softball, soccer, hockey, golf, gymnastics, track and field, or any other sport, I can provide complete coverage tailored to your needs.</p>
+    <p><strong>Now booking assignments across Wisconsin and the Midwest.</strong> <a href="{{ site.baseurl }}/contact/">Contact me about your next game or event</a>, or see where my work has appeared on my <a href="{{ site.baseurl }}/portfolio/#as-seen-in">portfolio</a>.</p>
   </div>
 </div>

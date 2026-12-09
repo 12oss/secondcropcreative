@@ -1,8 +1,9 @@
 ---
 layout: default
 title: Second Crop Creative Blog – Sports, Music & Portrait Photography
-description: The Second Crop Creative Blog features Ross Harried’s latest sports, music, and portrait photography alongside tutorials, mashups, and creative projects. A chronological archive of visual storytelling since 2016.
+description: "Sports, music and portrait photography, tutorials and creative projects from Wisconsin photographer Ross Harried."
 image: /assets/css/images/fb-share-icon.png
+seo_title: "Photography Blog | Sports, Music & Portraits | Second Crop"
 ---
 <style>
 ul.tags {
@@ -15,11 +16,13 @@ ul.tags li {
 	display: inline;
 }
 
-.recent-blog-posts h1 {
+.recent-blog-posts h1,
+.recent-blog-posts h2.as-h1 {
 	text-transform: inherit !important;
 }
 
 .recent-blog-posts h1 a,
+.recent-blog-posts h2.as-h1 a,
 .recent-blog-posts li a {
 	color: #fff !important;
 }
@@ -116,9 +119,9 @@ a.no-border {
 					<div id="darken-bg" class="bg50-md vh40-sm bg-half-xs dark-boxshadow" style="background-image:url('{{ blog_image }}');" itemprop="image" title="{{ post.title }}">
 						<div class="center-pos">
 							<div class="txt-center">
-								<h1 style="margin-bottom:10px;">
+								<h2 class="as-h1" style="margin-bottom:10px;">
 									<a class="post-link-header" href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
-								</h1>
+								</h2>
 								<div class="post-details">
 									<span class="post-date"><i class="fa fa-calendar" aria-hidden="true"></i> {{ post.date | date: "%b %-d, %Y" }}</span>
 									{% include read-time.html content=post.content %}

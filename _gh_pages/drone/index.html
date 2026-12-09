@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Hire a Wisconsin Drone Pilot | FAA Part 107 Certified Aerial Photography
-description: Professional Wisconsin drone photography and aerial video by FAA Part 107 certified pilot Ross Harried. Serving Madison, Monroe, and Green County with aerial photos for businesses, real estate, farms, sports, and events. Contact me to hire for your next project.
-image: /drone/images/20230913-gctv-drone-001.jpg  # pick a strong aerial hero photo
+title: "Wisconsin Drone Photography"
+description: "FAA Part 107 certified drone photography and video in Wisconsin for farms, construction, real estate, businesses and events. Based in Monroe."
+image: /drone/images/20230913-gctv-drone-001.jpg
 permalink: /drone/
 images:
   - 15-dronefile.jpg
@@ -70,34 +70,33 @@ images:
   - 20250830-sunset-shores-drone-011.jpg
   - PANO0003-13-Pano.jpg
   - PANO0003-14-Pano.jpg
+seo_title: "Wisconsin Drone Photography | FAA Part 107 Pilot, Monroe WI"
 ---
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "serviceType": "Drone Photography & Aerial Imaging",
-  "provider": {
-    "@type": "Person",
-    "name": "Ross Harried",
-    "url": "https://secondcropcreative.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Monroe",
-      "addressRegion": "WI",
-      "addressCountry": "US"
-    }
-  },
+  "@id": "https://secondcropcreative.com/drone/#service",
+  "name": "Wisconsin drone photography and aerial video",
+  "serviceType": "Drone photography",
+  "provider": { "@id": "https://secondcropcreative.com/#business" },
   "areaServed": [
-    { "@type": "Place", "name": "Wisconsin" },
-    { "@type": "Place", "name": "Madison" },
-    { "@type": "Place", "name": "Green County" }
+    { "@type": "State", "name": "Wisconsin" },
+    { "@type": "City", "name": "Madison" },
+    { "@type": "City", "name": "Monroe" },
+    { "@type": "AdministrativeArea", "name": "Green County, Wisconsin" }
   ],
-  "description": "FAA Part 107 certified drone pilot offering aerial photography and videography across Wisconsin."
+  "url": "https://secondcropcreative.com/drone/",
+  "description": "Aerial photography and video by an FAA Part 107 certified drone pilot."
 }
 </script>
 
 <style>
+.drone-about { padding: 35px 20px 20px; text-align: left; font-size: 16px; line-height: 1.6; }
+.drone-about h2 { text-transform: none; }
+.drone-about ul { padding-left: 20px; }
+
 .masonry {
   columns: 1;
   column-gap: 12px;
@@ -125,6 +124,8 @@ images:
   break-inside: avoid;
   margin: 0 0 12px;
 }
+
+.page-header h1 small { color: #666; }
 
 .masonry img {
   width: 100%;
@@ -161,10 +162,27 @@ images:
           src="{{ cf_prefix }}/width=1200,quality=85,format=auto{{ path }}"
           srcset="{{ srcset | strip }}"
           sizes="(min-width:1280px) 33vw, (min-width:900px) 33vw, (min-width:640px) 50vw, 100vw"
-          alt="Drone photography by Ross Harried"
+          alt="{{ site.data.drone_alt[clean] | default: 'Aerial drone photo in Wisconsin by Ross Harried' | escape_once }}"
+          {% if site.data.drone_height[clean] %}width="1200" height="{{ site.data.drone_height[clean] }}"{% endif %}
           loading="lazy"
           decoding="async">
       </figure>
     {% endfor %}
+  </section>
+
+  {% include reviews.html page="drone" %}
+
+  <section class="max-850 drone-about">
+    <h2>What I shoot from the air</h2>
+    <ul>
+      <li>Construction progress, from first dig to ribbon cutting</li>
+      <li>Farms, fields and harvest</li>
+      <li>Businesses, buildings and real estate</li>
+      <li>Community events, festivals and sports venues</li>
+      <li>Storm and fire damage documentation</li>
+    </ul>
+    <h2>Hire a certified drone pilot in Wisconsin</h2>
+    <p>I hold an FAA Part 107 remote pilot certificate, which is required for paid drone work. I am based in Monroe and fly across Green County, Madison and the rest of southern Wisconsin.</p>
+    <p><a class="btn btn-primary" href="{{ site.baseurl }}/contact/">Ask about a drone shoot</a></p>
   </section>
 </div>
