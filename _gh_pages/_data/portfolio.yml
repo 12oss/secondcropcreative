@@ -404,6 +404,12 @@ clients:
     - { name: "Madison Magazine", url: "https://www.channel3000.com/madison-magazine/" }
     - { name: "Green County TV", url: "https://greencounty.tv" }
     - { name: "Global Coin", url: "https://shopglobalcoin.com" }
+    - { name: "New Glarus Brewing Company", url: "https://newglarusbrewing.com" }
+    - { name: "New Glarus Cares", url: "https://www.newglaruscares.com" }
+    - { name: "Monroe Chamber of Commerce", url: "https://monroechamber.org" }
+    - { name: "Main Street Monroe", url: "https://www.mainstreetmonroe.org" }
+    - { name: "School District of Monroe", url: "https://monroeschools.com" }
+    - { name: "Green County Family YMCA", url: "https://greencountyymca.org" }
 
 # Consulting offer. Delete this block to hide the section and its link.
 consulting:
