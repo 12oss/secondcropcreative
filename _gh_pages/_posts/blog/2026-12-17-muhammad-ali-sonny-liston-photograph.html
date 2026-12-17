@@ -1,0 +1,393 @@
+---
+title: "Why Neil Leifer’s Muhammad Ali Photograph Is the One We Remember"
+description: "Three photographers shot Muhammad Ali standing over Sonny Liston in 1965. A graphic designer and sports photographer investigates why Neil Leifer’s frame became the icon."
+layout: blog-posts
+type: blog
+date: 2026-12-17 10:00:00
+tags:
+- DNA of a Sports Photo
+- Muhammad Ali
+- Neil Leifer
+- Sports Photography
+- Composition
+- Boxing
+- Visual Storytelling
+excerpt: "Two Sports Illustrated photographers sat ringside for Ali vs. Liston. One made one of the most famous sports photographs ever taken. The other is in it. Was it really just a better seat?"
+image: /blog/20261217-dna-ep002.jpg
+yt-url: 9u2d-qbycvs
+video_upload_date: "2026-12-17T10:00:00-06:00"
+author: "Ross Harried"
+series: "DNA OF A SPORTS PHOTO"
+episode: 2
+---
+{% assign blog_cdn = 'https://cdn.secondcropcreative.com' %}
+{% assign hero_image = page.image | prepend: blog_cdn %}
+{% assign dna_assets = '/blog/dna/ep002/' | prepend: blog_cdn %}
+<style type="text/css">
+@media (min-width: 768px) {
+	#blog-hero {
+		background-color: rgba(5, 5, 5, .5);
+	}
+
+	#blog-hero:before {
+		content: ' ';
+		display: block;
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		z-index: -1;
+		opacity: 0.8;
+		background-image: url('{{ hero_image }}');
+		background-repeat: no-repeat;
+		background-position: 50% 50%;
+		background-size: cover;
+	}
+}
+
+@media (max-width: 767px) {
+	#blog-hero {
+		background-image: url('{{ hero_image }}');
+		background-position: center;
+		background-size: cover;
+	}
+}
+
+/* Article-specific additions; existing site controls typography and grid. */
+.dna-post h2 {
+	margin: 40px 0 15px;
+	line-height: 1.25;
+}
+
+.dna-post p {
+	margin-bottom: 18px;
+}
+
+.dna-post .dna-kicker {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+}
+
+.dna-post figure {
+	margin: 25px 0;
+}
+
+.dna-post figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.dna-post figcaption {
+	font-size: 14px;
+	line-height: 1.5;
+	margin-top: 10px;
+}
+
+.dna-post .dna-panel {
+	background: #191919;
+	color: #f5f5f5;
+	padding: 25px;
+	margin: 35px 0;
+}
+
+.dna-post .dna-panel h2 {
+	color: #f5f5f5;
+	margin-top: 0;
+}
+
+.dna-post .dna-accent {
+	color: #f2d438;
+}
+
+.dna-post .dna-quote {
+	border-left: 5px solid #f2d438;
+	padding: 10px 20px;
+	margin: 30px 0;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.35;
+}
+
+.dna-post .dna-link,
+.dna-post .dna-toc a {
+	text-decoration: underline;
+}
+
+.dna-post .dna-swatch {
+	height: 135px;
+	position: relative;
+}
+
+.dna-post .dna-swatch span {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 38px;
+	height: 70px;
+	border-radius: 8px;
+	transform: translate(-50%, -50%) rotate(18deg);
+}
+
+.dna-post .dna-toc {
+	border: 1px solid #888;
+	padding: 20px;
+	margin: 30px 0;
+}
+
+.dna-post .dna-toc li {
+	margin-bottom: 6px;
+}
+
+.dna-post .dna-divider {
+	border-top: 1px solid #888;
+	margin-top: 35px;
+	padding-top: 20px;
+}
+
+.dna-post a:focus-visible,
+.dna-video-band a:focus-visible {
+	outline: 3px solid #c09b00;
+	outline-offset: 4px;
+}
+
+.dna-video-band .dna-video-inner {
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 15px;
+}
+
+.dna-video-band .dna-video-caption {
+	color: #f5f5f5;
+	margin: 15px 0;
+}
+
+.dna-video-band .youtube {
+	cursor: pointer;
+}
+
+.dna-video-band .youtube img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+@media (max-width: 767px) {
+	.dna-post .dna-quote {
+		font-size: 20px;
+	}
+
+	.dna-post .dna-panel {
+		padding: 20px;
+	}
+}
+</style>
+
+<div class="featured-blog-img">
+	<div id="blog-hero" class="bg33-md bg40-sm bg-half-xs dark-boxshadow" itemprop="image" title="{{ page.title | escape }}">
+		<div class="center-pos">
+			<header class="txt-center">
+				<p class="dna-hero-kicker">DNA OF A SPORTS PHOTO / EP. 002</p>
+				<h1 style="margin-bottom: 10px;">{{ page.title }}</h1>
+				<div class="post-details">
+					<span class="post-date"><i class="fa fa-calendar" aria-hidden="true"></i> {{ page.date | date: "%b %-d, %Y" }}</span>
+					<span class="post-author"> &nbsp; | &nbsp; By {{ page.author }}</span>
+				</div>
+				<ul class="tags">
+					<i class="fa fa-tags" aria-hidden="true"></i> {% for tag in page.tags %}
+					<li class="tag-item">
+						<a href="{{ site.baseurl }}/blog/tags/#{{ tag | replace: '/r/', 'r-' | remove: ' ' | remove: '.'}}">{{ tag }}</a>
+					</li>
+					{% endfor %}
+				</ul>
+			</header>
+		</div>
+	</div>
+</div>
+<div class="creative-content">
+	<div class="row max-850 dna-post">
+		<div class="col-xs-12">
+			<h2>One of the men in this photograph is having the worst day of his photography career. Probably.</h2>
+			<p>His name is Herb Scharfman. On May 25, 1965, he was one of two <em>Sports Illustrated</em> photographers sitting ringside in Lewiston, Maine, for the heavyweight championship rematch between Muhammad Ali and Sonny Liston. He was the veteran. And when the defining moment of the night happened right in front of him, Herb was ready.</p>
+			<p>Unfortunately, he was ready on the wrong side of it. Directly across the ring sat a 22-year-old named Neil Leifer, who had a slightly more productive evening. Herb is in one of the most recognized photographs in sports history. He just didn’t take it.</p>
+			<p>So why is this the photograph we remember? Was it really just a better seat? To answer that, we need to conduct a little investigation. Fortunately, I have absolutely no qualifications to conduct an investigation of this nature. I do, however, have a Bachelor of Fine Arts degree and unrestricted access to yellow rectangles.</p>
+		</div>
+	</div>
+	<!-- Existing site YouTube component; uses your current .youtube JS handler. -->
+	<div class="clearfix" style="padding: 20px;"></div>
+	<div class="row dna-video-band">
+		<div class="col-xs-12 nopad">
+			<div class="row bg-inverse" style="padding-top:5%; padding-bottom:5%;">
+				<div itemscope itemtype="https://schema.org/VideoObject" class="row max-1080 row-eq-height dna-video-inner">
+					<meta itemprop="thumbnailUrl" content="{{ hero_image }}" />
+					<meta itemprop="uploadDate" content="{{ page.video_upload_date }}" />
+					<meta itemprop="embedUrl" content="https://www.youtube.com/embed/{{ page.yt-url }}?rel=0" />
+					<meta itemprop="name" content="{{ page.title | escape }}" />
+					<meta itemprop="description" content="{{ page.description | escape }}" />
+					<div class="col-xs-12 col-sm-10 col-sm-offset-1">
+						<h2 class="txt-center" style="color:#f5f5f5; margin-top:0;">Watch Episode 002</h2>
+						<div class="embed-responsive embed-responsive-16by9">
+							<div class="youtube" id="{{ page.yt-url }}">
+								<img data-src="{{ hero_image }}" width="100%" class="thumb lazyload" alt="Play DNA of a Sports Photo Episode 002: Neil Leifer's Muhammad Ali photograph" />
+							</div>
+						</div>
+						<p class="dna-video-caption txt-center">DNA OF A SPORTS PHOTO / EP. 002 &middot; Approximately 23 minutes</p>
+						<div class="txt-center"><a target="_blank" rel="noopener noreferrer" href="https://youtu.be/{{ page.yt-url }}" class="btn btn-warning action-link" title="Watch Episode 002 on YouTube">Watch on YouTube</a></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="clearfix" style="padding: 20px;"></div>
+	<div class="row max-850 dna-post">
+		<div class="col-xs-12">
+			<nav class="dna-toc" aria-label="In this article">
+				<p class="dna-kicker">In this article</p>
+				<ul>
+					<li><a href="#the-seat">The worst seat in the house</a></li>
+					<li><a href="#third-shooter">The third shooter</a></li>
+					<li><a href="#triangle">The architecture of power</a></li>
+					<li><a href="#witnesses">The missing witnesses: light as graphic design</a></li>
+					<li><a href="#shape-color">The shape of the frame and the color slider</a></li>
+					<li><a href="#one-chance">One chance: anticipating compositions</a></li>
+					<li><a href="#page-four">Page four</a></li>
+					<li><a href="#exercise">The field investigation: photograph the feeling</a></li>
+					<li><a href="#conclusion">The official conclusion</a></li>
+				</ul>
+			</nav>
+			<figure>
+				<a target="_blank" rel="noopener noreferrer" href="https://neilleifer.com/portfolio/muhammad-ali-vs-sonny-liston-1965-world-heavyweight-title-2/"><img class="img-responsive" src="{{ dna_assets | append: 'leifer-ali-liston.jpg' }}" alt="Neil Leifer's 1965 color photograph of Muhammad Ali standing over Sonny Liston, with photographer Herb Scharfman visible between Ali's legs" loading="lazy" decoding="async"></a>
+				<figcaption>Muhammad Ali vs. Sonny Liston, Lewiston, Maine, May 25, 1965. Photograph by Neil Leifer for <em>Sports Illustrated</em>. Herb Scharfman is the photographer framed between Ali’s legs. <a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://neilleifer.com/portfolio/muhammad-ali-vs-sonny-liston-1965-world-heavyweight-title-2/">Source: neilleifer.com</a>.</figcaption>
+			</figure>
+			<h2 id="the-seat">The worst seat in the house</h2>
+			<p><em>Sports Illustrated</em> put its two photographers on opposite sides of the ring, hoping one of them would land in the lucky seat. Herb ended up on one side. Leifer ended up on the other. One of the most consequential creative circumstances in the history of sports photography was, essentially, a seating arrangement. Which is devastating news for those of us who have spent thousands of dollars on lenses.</p>
+			<p>Herb was no patsy. In <a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.npr.org/2015/05/24/409309286/an-iconic-image-that-captured-a-legendary-knockout">an interview with NPR</a>, Leifer describes him as a great sports photographer with some of the best boxing pictures of the era to his name, and points him out in the frame: the man between Ali’s legs with a Rolleiflex up to his eye.</p>
+			<blockquote class="dna-quote">“…on that night, he was in the wrong seat.”<br><span class="small">Neil Leifer, to NPR</span></blockquote>
+			<figure>
+				<img class="img-responsive" src="{{ dna_assets | append: 'ring-diagram.jpg' }}" alt="Top-down conceptual diagram of the boxing ring showing Herb Scharfman on one side seeing Ali's back and Neil Leifer on the opposite side seeing the front" loading="lazy" decoding="async">
+				<figcaption>Conceptual diagram from the episode, not to scale. Two photographers, same magazine, same fight, same moment, opposite sides.</figcaption>
+			</figure>
+			<p>Either seat could have been the lucky one. That’s one of the fascinating things about photographing sports: we’re constantly making decisions about things that haven’t happened yet. We choose backgrounds for athletes who aren’t there. We anticipate gestures that haven’t occurred. And just when everything comes together, a referee named Steve walks directly in front of us.</p>
+			<p>But positioning is about more than an unobstructed view. Here are two of my own frames of the same play, made from two camera positions.</p>
+			<div class="row" style="margin-top:20px; margin-bottom:20px;">
+				<div class="col-xs-12 col-sm-6">
+					<figure><img class="img-responsive" src="{{ dna_assets | append: 'basketball-courtside.jpg' }}" alt="Basketball play photographed from a courtside position" loading="lazy" decoding="async">
+						<figcaption><strong>Position A: courtside</strong><br>Photo by Ross Harried.</figcaption>
+					</figure>
+				</div>
+				<div class="col-xs-12 col-sm-6">
+					<figure><img class="img-responsive" src="{{ dna_assets | append: 'basketball-overhead.jpg' }}" alt="The same basketball play photographed from an overhead position" loading="lazy" decoding="async">
+						<figcaption><strong>Position B: overhead</strong><br>Photo by Ross Harried. Same play, different camera position.</figcaption>
+					</figure>
+				</div>
+			</div>
+			<p>The athlete didn’t change. The light didn’t change. The only thing that changed was where the camera was. Which brings me to an extraordinarily underrated piece of photography equipment: your feet. Compatible with Sony, Canon, Nikon and, for reasons we don’t entirely understand, Leica. No firmware updates required.</p>
+			<blockquote class="dna-quote">Where you stand doesn’t just determine what you see. It influences the story you’re able to tell.</blockquote>
+			<h2 id="third-shooter">The third shooter</h2>
+			<p>Leifer has said plainly, in <a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.npr.org/2016/05/06/476893044/a-relentless-sports-photographer-explains-how-he-got-his-shots">a later NPR interview</a>, that he was in the right seat. A perfectly reasonable explanation. Case closed. Except the department received some additional photographic evidence.</p>
+			<p>There was a third shooter. I realize this is beginning to sound like something your uncle watches on YouTube at two in the morning, but stay with me. His name was John Rooney. He was working ringside for the Associated Press, and he photographed essentially the same moment from nearly the same angle.</p>
+			<p>Before we file that away as the unsuccessful alternative: <a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.worldpressphoto.org/collection/photo-contest/1965/john-rooney/1">Rooney’s photograph won first prize in the Sports category of the 1965 World Press Photo Contest</a>. Which was deeply inconvenient for the very simple explanation I had planned for this episode.</p>
+			<p>So now we have two accomplished photographers, in favorable positions, successfully photographing the same moment. And I experience the two pictures completely differently. Rooney’s feels like an extraordinary piece of photojournalism. Leifer’s feels almost monumental, like something I’d expect to encounter in an art museum. Neither reading invalidates the other, and art isn’t a competition where we count the triangles and declare a winner.</p>
+			<p>But Rooney’s photograph teaches us something important: the moment isn’t everything. The sporting moment provides the raw materials. The photograph determines how those materials are presented to us.</p>
+			<div class="row" style="margin-top:20px; margin-bottom:20px;">
+				<div class="col-xs-12 col-sm-5">
+					<figure><a target="_blank" rel="noopener noreferrer" href="https://neilleifer.com/portfolio/muhammad-ali-vs-sonny-liston-1965-world-heavyweight-title-2/"><img class="img-responsive" src="{{ dna_assets | append: 'leifer-ali-liston.jpg' }}" alt="Neil Leifer's color photograph of Muhammad Ali standing over Sonny Liston" loading="lazy" decoding="async"></a>
+						<figcaption><strong>Neil Leifer</strong>, <em>Sports Illustrated</em><br>Color, square frame. <a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://neilleifer.com/portfolio/muhammad-ali-vs-sonny-liston-1965-world-heavyweight-title-2/">Source: neilleifer.com</a>.</figcaption>
+					</figure>
+				</div>
+				<div class="col-xs-12 col-sm-7">
+					<figure><a target="_blank" rel="noopener noreferrer" href="https://www.worldpressphoto.org/collection/photo-contest/1965/john-rooney/1"><img class="img-responsive" src="{{ dna_assets | append: 'rooney-ali-liston.jpg' }}" alt="John Rooney's black-and-white Associated Press photograph of Muhammad Ali standing over Sonny Liston" loading="lazy" decoding="async"></a>
+						<figcaption><strong>John Rooney</strong>, The Associated Press<br>Black and white, horizontal frame. First prize, Sports, 1965 World Press Photo Contest. <a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.worldpressphoto.org/collection/photo-contest/1965/john-rooney/1">Source: World Press Photo</a>.</figcaption>
+					</figure>
+				</div>
+			</div>
+			<h2 id="triangle">The architecture of power</h2>
+			<p>In the interest of full transparency, I’m about to draw a triangle on Muhammad Ali. This is what happens when you give someone a degree in graphic design and very little adult supervision.</p>
+			<p>Simple shapes carry visual character. A circle can suggest movement. A square can suggest structure. A triangle with a broad base suggests stability: think of a pyramid versus a pyramid balancing on its tip. Now look at Ali. The width of his stance, the angle of his arms, the broad foundation under his upper body. There’s a triangular structure in his posture that feels remarkably grounded. Liston extends horizontally across the frame. Ali extends vertically through it.</p>
+			<figure>
+				<img class="img-responsive" src="{{ dna_assets | append: 'shapes-reduction.jpg' }}" alt="The photograph reduced to two flat silhouettes: a light standing figure above a grey horizontal figure, labelled strength, triumph and vulnerability" loading="lazy" decoding="async">
+				<figcaption>Analytically altered for the episode: every photographic detail removed. One form dominates the space above the other. Even as flat shapes, it still communicates.</figcaption>
+			</figure>
+			<p>This isn’t exclusive to photography. Look at the boxing paintings of George Bellows, or at classical sculpture. Artists have used the architecture of the human body to communicate emotion for centuries. A sculptor can construct a powerful stance. As sports photographers, we’re presented with the same opportunity for a fraction of a second. Our job is recognizing it.</p>
+			<p>Do I think Leifer was sitting ringside mentally drawing triangles? No. The diagrams don’t explain what was in his head. They help us understand what our own brains already recognize when we look at the photograph, and the more familiar we get with those relationships, the more easily we spot them in the world. That’s a visual vocabulary, and building one is the point of this series.</p>
+			<h2 id="witnesses">The missing witnesses: light as graphic design</h2>
+			<p>Look behind Ali. There was an entire arena full of witnesses, and almost all of them have disappeared into the darkness. Almost all. Our original person of interest remains clearly visible, framed between Ali’s legs. Even the lighting couldn’t get him out of this one.</p>
+			<p>Nothing suspicious here. It’s an effective use of strobe lighting over the ring. But imagine the crowd lit as brightly as the athletes: suddenly Ali has competition, and not the heavyweight kind. He’s competing for our attention.</p>
+			<p>Graphic designers call this figure-ground organization: how easily can we distinguish the thing we’re looking at from everything around it? Strong separation makes the figure easy to read. Weak separation makes the viewer work harder, and your brain, like the rest of us, appreciates not doing unnecessary work.</p>
+			<blockquote class="dna-quote">Lighting isn’t simply how we make things visible. It’s how we decide which things deserve to be seen.</blockquote>
+			<p>Most of us can’t install overhead strobes at a Sunday morning youth wrestling tournament, though I do encourage you to submit the paperwork. But existing light can do the same job. Find a brightly lit athlete against a darker background. Look for contrasting uniforms. Move until the distractions disappear. Sometimes the most useful thing you can do for a photograph isn’t finding something interesting to put in it. It’s finding something uninteresting to leave out. I’ve made some extraordinary photographs of emergency exit signage over the years. Occasionally there’s even an athlete in them.</p>
+			<h2 id="shape-color">The shape of the frame and the color slider</h2>
+			<p>My favorite part of Leifer’s photograph might be the part where absolutely nothing is happening: the dark space above Ali. It gives his figure room to exist, emphasizes his vertical presence and creates atmosphere. Crop it into a tight horizontal and it’s the same athlete and the same moment, but to my eye the picture becomes more about the immediate sporting event and less monumental.</p>
+			<p>Neither crop is correct. The shape of the frame influences the relationships inside it, and those relationships influence how we experience the photograph. Unfortunately, as contemporary photographers, the shape of our frame is often decided by approximately seventeen social media platforms, and by the time we’ve accommodated all of them, congratulations: you’ve made a beautiful photograph of an elbow.</p>
+			<p>Then there’s the color. Dark surroundings, cool tones, bright whites, warm skin and those saturated red gloves. The gloves take up very little of the frame, but because the rest of the palette is restrained, the red becomes prominent, and the repeated red connects the two athletes. Repetition establishes relationships. It’s one of the fundamental tools of graphic design.</p>
+			<p>So the department redacted all color information from the evidence. By which I mean I dragged the saturation slider all the way to the left. The structure survives. The triangle is still there. The vertical and horizontal relationship is still there. The figure-ground separation and the negative space are still doing their jobs.</p>
+			<blockquote class="dna-quote">Color isn’t holding this composition together. It’s contributing to a composition that’s already working.</blockquote>
+			<p>Which is relevant to those of us who have tried to resolve our artistic shortcomings by purchasing Lightroom presets. Stop doing it. It’s not making you see better.</p>
+			<h2 id="one-chance">One chance: anticipating compositions</h2>
+			<p>Leifer was working with a manually advanced medium-format camera that made square images on film, the same kind of camera Herb was holding. Two lenses, no autofocus, no electronic viewfinder, no firmware updates. The strobes over the ring needed a few seconds to recharge between exposures. So when the moment arrived, he had one chance.</p>
+			<p>Today I can take approximately seventeen photographs while deciding whether I should take a photograph. Wonderful news for hard drive manufacturers.</p>
+			<p>Everything we’ve analyzed so far, the architecture of Ali’s body, the space between the athletes, the position of the limbs, the expression, was continuously changing. As sports photographers we spend a lot of time learning to anticipate action. What if we also learned to anticipate compositions? Find an interesting background. Find the position that puts an athlete against it. Then, rather than waiting for the athlete to do something interesting, wait for the action to create an interesting visual relationship. You’re watching a composition assemble and disassemble itself in front of you. It’s a slightly different way of watching sports.</p>
+			<h2 id="page-four">Page four</h2>
+			<p>One final piece of evidence, from the publication archives. When <em>Sports Illustrated</em> ran its coverage, this photograph didn’t make the cover. By Leifer’s own account, it ran on <a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.sunjournal.com/?p=11073893">the fourth page of a four-page color section</a>, and he has <a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.yahoo.com/lifestyle/heavyweight-pictures-neil-leifer-reflects-110000293.html">said</a> that it wasn’t thought strong enough for the cover or even the opening page of the story.</p>
+			<p>Was this an elaborate institutional effort to suppress the photograph? No. It was an editorial decision. But the next time one of your photographs receives seventeen likes and a comment from an account selling sunglasses, perhaps don’t immediately reconsider your entire creative career. I’m obviously talking to myself here.</p>
+			<p>An important distinction: the cultural significance of Muhammad Ali contributed enormously to this photograph’s legacy. So did its publication history and decades of circulation. We can’t explain six decades of cultural history with a yellow triangle, even with a college degree.</p>
+			<p>But remove everything you know about Ali. Remove boxing, the date, the place, the history. The photograph still communicates something: strength, vulnerability, triumph, defeat. It goes from documenting an incredibly specific moment to communicating something remarkably universal, and that’s what fascinates me about photography as an art form.</p>
+			<blockquote class="dna-quote">A great sporting moment gives us something worth photographing. It doesn’t automatically give us a photograph worth remembering.</blockquote>
+			<section class="dna-panel" aria-labelledby="exercise">
+				<p class="dna-kicker dna-accent ">Field assignment / 002</p>
+				<h2 id="exercise">Don’t just photograph the action. Photograph the feeling.</h2>
+				<p>While covering postseason baseball for the Associated Press in Milwaukee, I was assigned to photograph fans at a Brewers watch party. I had to prepare to tell two completely different stories. If they won: jubilation. If they lost: disappointment, and the familiar emotional consequences of investing your personal happiness in a Wisconsin sports franchise.</p>
+				<p>I didn’t know which story I’d be telling, but I could already think about what both would look like. Jubilation: arms extending upward, heads tilted back, bodies occupying space. Disappointment: heads in hands, collapsed shoulders, people withdrawing into themselves. That’s visual language, and it’s exactly what Leifer’s photograph teaches.</p>
+				<div class="row" style="margin-top:20px; margin-bottom:10px;">
+					<div class="col-xs-12 col-sm-6">
+						<figure><img class="img-responsive" src="{{ dna_assets | append: 'brewers-jubilation.jpg' }}" alt="Milwaukee Brewers fans celebrating at a watch party, arms raised" loading="lazy" decoding="async">
+							<figcaption><strong>Jubilation</strong><br>Photo by Ross Harried for AP.</figcaption>
+						</figure>
+					</div>
+					<div class="col-xs-12 col-sm-6">
+						<figure><img class="img-responsive" src="{{ dna_assets | append: 'brewers-disappointment.jpg' }}" alt="A Milwaukee Brewers fan with hands pressed to her face in disappointment" loading="lazy" decoding="async">
+							<figcaption><strong>Disappointment</strong><br>Photo by Ross Harried. An unfiled “what if” frame.</figcaption>
+						</figure>
+					</div>
+				</div>
+				<p>The next time you photograph a sporting event:</p>
+				<ol>
+					<li><strong>Choose two contrasting emotions</strong> before you arrive. Power and vulnerability. Confidence and uncertainty. Triumph and disappointment.</li>
+					<li><strong>Decide what each one looks like.</strong> Think about perspective, backgrounds, body language, geometry, light and space.</li>
+					<li><strong>Recognize it in real time.</strong> Watch for those visual relationships as they develop in front of you.</li>
+				</ol>
+				<p>Don’t manufacture the emotion. Learn to recognize it. Sometimes the most interesting thing to anticipate isn’t what an athlete is going to do. It’s how the people experiencing it are going to feel.</p>
+				<p><strong class="dna-accent">You don’t need to photograph Muhammad Ali to communicate something powerful. You need to learn what power looks like.</strong></p>
+			</section>
+			<h2 id="conclusion">The official conclusion</h2>
+			<p>After reviewing the photographic evidence, examining three photographers and conducting several taxpayer-unfunded geometric investigations, the Department of Graphic Design has reached an official conclusion. It has been peer reviewed. By me.</p>
+			<p>Luck was involved, but it wasn’t acting alone. Herb Scharfman reminds us that where we stand influences the story we’re able to tell. John Rooney reminds us that capturing the moment isn’t everything. And Leifer’s photograph shows how a remarkable collection of visual relationships can turn a moment into something much larger. Leifer himself credits luck, and adds that a good photographer who lands in the lucky seat doesn’t miss.</p>
+			<p>He couldn’t control the athletes or dictate their gestures. He made something extraordinary from the opportunity he was given. Photography lets us take a moment experienced by a small number of people and give generations a way to experience it for themselves: people who weren’t in that building, who weren’t alive in 1965, who have never watched a boxing match.</p>
+			<p>Our job isn’t simply to prove that something happened. It’s to help someone experience what happened. Muhammad Ali provided the moment. Neil Leifer provided a way of seeing it.</p>
+			<blockquote class="dna-quote">The moment belongs to the athlete. The interpretation belongs to the photographer.</blockquote>
+			<p>And Herb? He’s still there. Between Ali’s legs. Forever.</p>
+			<section class="dna-divider" aria-labelledby="references">
+				<h2 id="references" class=" h4">Sources and further reading</h2>
+				<ul>
+					<li><a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://neilleifer.com/portfolio/muhammad-ali-vs-sonny-liston-1965-world-heavyweight-title-2/">Neil Leifer: Muhammad Ali vs. Sonny Liston, 1965</a>: the photograph, on the photographer’s own site.</li>
+					<li><a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.npr.org/2015/05/24/409309286/an-iconic-image-that-captured-a-legendary-knockout">NPR: An Iconic Image That Captured a Legendary Knockout</a>: Leifer on Scharfman, the Rolleiflex and the wrong seat.</li>
+					<li><a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.npr.org/2016/05/06/476893044/a-relentless-sports-photographer-explains-how-he-got-his-shots">NPR: A ‘Relentless’ Sports Photographer Explains How He Got His Shots</a>: Leifer on being in the right seat.</li>
+					<li><a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.worldpressphoto.org/collection/photo-contest/1965/john-rooney/1">World Press Photo: 1965 Photo Contest, Sports, 1st prize</a>: John Rooney, The Associated Press.</li>
+					<li><a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.yahoo.com/lifestyle/heavyweight-pictures-neil-leifer-reflects-110000293.html">Yahoo: Heavyweight Pictures: Neil Leifer Reflects on 60 Years of Iconic Photos Inside the Boxing Ring</a>: Leifer on the cover decision and the role of luck.</li>
+					<li><a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.sunjournal.com/?p=11073893">Sun Journal: Leifer on the photograph, 60 years later</a>: the fourth page of the four-page color section.</li>
+				</ul>
+				<p class="small">Historical photographs by Neil Leifer (Sports Illustrated) and John Rooney (The Associated Press) are shown for commentary and education, credited and linked to their sources; all rights remain with their owners. The diagrams, silhouettes, crops and desaturated versions in the episode are analytical alterations presented for education; they do not establish any photographer’s intentions. The Department of Graphic Design is entirely fictional.</p>
+			</section>
+			<aside class="dna-divider" aria-labelledby="about-author">
+				<h2 id="about-author" class="h4 ">About the author</h2>
+				<p>Ross Harried is a Wisconsin-based sports photographer, graphic designer and founder of Second Crop Creative. With a Bachelor of Fine Arts in Graphic Design from the University of Wisconsin-Stout, he explores the intersection of photography, design and visual storytelling through DNA OF A SPORTS PHOTO, a series dedicated to understanding why great photographs work.</p>
+				<p>Previous episode: <a class="dna-link" href="/blog/michael-jordan-blue-dunk-photography/">The Genius Behind Michael Jordan’s Iconic Blue Dunk Photograph</a>.</p>
+				<p><a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://www.instagram.com/secondcropcreative/">Follow Second Crop Creative on Instagram</a> or <a target="_blank" rel="noopener noreferrer" class="dna-link" href="https://youtu.be/{{ page.yt-url }}">watch the full episode on YouTube</a>.</p>
+				<p class="dna-kicker">Learn to see differently. / #MakePhotographyArtAgain</p>
+			</aside>
+		</div>
+	</div>
+</div>
